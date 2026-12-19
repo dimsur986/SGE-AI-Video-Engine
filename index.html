@@ -6,6 +6,16 @@
 <title>SGE AI Video Engine</title>
 <style>
 :root{color-scheme:dark;--bg:#11171c;--panel:#181f26;--inset:#10161b;--line:#303a43;--text:#e8eef1;--muted:#8b9ca8;--accent:#7be3c5;--accent2:#24a989;--radius:12px;--yellow:#e9c17c}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;color:var(--text)}button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.4}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button{border:1px solid var(--line);background:#202a32;padding:10px 13px;border-radius:8px;font-weight:600;transition:background .15s,border-color .15s}button:hover:not(:disabled){background:#2b3943;border-color:#52616a}button.primary{background:var(--accent);color:#102b24;border-color:var(--accent);font-weight:750}button.primary:hover:not(:disabled){background:#a1efda}button.ghost{background:transparent;border-color:transparent}button.small{font-size:13px;padding:8px 10px}button.icon{display:inline-grid;place-items:center;width:36px;height:36px;padding:0}button.danger{color:#ffa6a6}input,select,textarea{width:100%;border:1px solid var(--line);background:var(--inset);border-radius:8px;padding:10px 12px}textarea{resize:vertical;min-height:74px;line-height:1.5}input[type=range]{padding:0;accent-color:var(--accent);height:18px;cursor:pointer}input[type=checkbox]{width:auto;accent-color:var(--accent)}select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2393a4ae' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:30px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}h1,h2,h3,p{margin:0}h2{font-size:16px;letter-spacing:-.015em}h3{font-size:14px}label{display:block;font-size:13px;color:#aebdc8;font-weight:600;margin-bottom:7px}.muted{color:var(--muted)}.tiny{font-size:12px;line-height:1.5}.smalltext{font-size:13px;line-height:1.5}.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.eyebrow{font-size:11px;letter-spacing:.12em;font-weight:700;color:#9eafb9}.row{display:flex;align-items:center;gap:9px}.spread{justify-content:space-between}.flex{flex:1;min-width:0}.stack{display:flex;flex-direction:column;gap:13px}.field{margin-bottom:14px}.sep{height:1px;background:var(--line);margin:3px 0}.hide{display:none!important}.brandmark{width:37px;height:37px;display:grid;place-items:center;border-radius:10px;background:var(--accent);color:#102c26;flex:none}.brandmark svg{width:24px;height:24px}.ico{width:17px;height:17px;display:inline-block;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.header{height:67px;border-bottom:1px solid var(--line);padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;background:#151d23;position:sticky;top:0;z-index:10}.brand{display:flex;gap:11px;align-items:center}.brand b{font-size:17px;letter-spacing:-.025em}.brand .tiny{color:var(--muted)}.toptools{display:flex;align-items:center;gap:8px}.status{font-size:12px;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:6px}.status:before{content:"";background:var(--accent);width:7px;height:7px;border-radius:50%}.wrap{padding:20px 22px 14px;max-width:1800px;margin:auto}.projectbar{display:flex;align-items:center;gap:16px;margin-bottom:18px}.project-title{min-width:0;flex:1}.project-title input{font-size:23px;letter-spacing:-.035em;font-weight:720;background:transparent;border-color:transparent;padding:3px 0;width:100%;max-width:530px}.project-title input:hover,.project-title input:focus{border-bottom-color:var(--line)}.modes{display:flex;gap:4px;padding:4px;background:#0d1318;border:1px solid #2b363f;border-radius:9px}.modes button{border:0;background:transparent;padding:8px 12px;font-size:13px;color:#99aab6}.modes button.active{background:#2b403d;color:var(--accent)}.grid{display:grid;grid-template-columns:250px minmax(0,1fr) 294px;gap:13px;align-items:start}.panel{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);min-width:0;overflow:hidden}.head{padding:14px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}.body{padding:14px}.scene-list{display:flex;flex-direction:column;gap:6px;max-height:385px;overflow:auto;padding:8px}.scene{display:flex;width:100%;gap:9px;align-items:center;text-align:left;background:transparent;border:1px solid transparent;padding:7px;color:var(--text);border-radius:9px}.scene.active{background:#223c38;border-color:#4a897b}.thumb{width:69px;height:45px;border-radius:5px;background:#233b40;object-fit:cover;display:block;flex:none}.scene .name{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.scene .tiny{color:#9eb0ba}.assetbox{border-top:1px solid var(--line);padding:14px}.upload{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;border:1px dashed #526472;background:#151e25;padding:12px 8px}.assetname{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stage{background:#0b1014;min-height:320px;display:flex;align-items:center;justify-content:center;padding:24px 20px;position:relative}.stage canvas{display:block;max-width:100%;max-height:500px;height:auto;width:auto;object-fit:contain;border-radius:3px;box-shadow:0 15px 40px #0007;aspect-ratio:16/9}.stage .viewinfo{position:absolute;bottom:9px;left:12px;color:#7b8e9c;font-size:11px;pointer-events:none}.preview-head .row{flex-wrap:wrap}.preview-head select{width:auto;font-size:13px;padding:8px 29px 8px 10px}.chip{display:inline-block;padding:5px 7px;border-radius:5px;background:#26333b;color:#b9c8d0;font-size:11px;font-weight:650;white-space:nowrap}.transport{padding:12px 15px 14px;display:flex;align-items:center;gap:10px}.play{background:var(--accent);color:#0f2822;border-color:var(--accent);width:40px;height:40px;display:grid;place-items:center;padding:0}.transport input{flex:1;min-width:40px}.time{font-size:12px;white-space:nowrap}.timeline{border-top:1px solid var(--line);padding:13px 14px 17px}.timeline-top{margin-bottom:12px}.timeline-shell{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center}.track-label{font-size:11px;color:#9db0bd;font-weight:650}.ruler{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);gap:3px}.tracks{position:relative;padding:4px 0 0}.clips{display:flex;height:54px;gap:3px;overflow:hidden}.clip{display:flex;position:relative;overflow:hidden;min-width:0;flex:1 1 0;padding:0;border:1px solid #58786e;background:#24443d;border-radius:5px;text-align:left;align-items:stretch}.clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.65}.clip span{position:absolute;bottom:0;left:0;right:0;background:#10201bdc;padding:4px 5px;font-size:10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.clip.active{border:2px solid var(--accent)}.playhead{position:absolute;top:-8px;bottom:0;width:2px;left:0;background:#c5fbe9;pointer-events:none;z-index:2;box-shadow:0 0 4px #000}.playhead:before{content:"";position:absolute;top:-2px;left:-4px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #c5fbe9}.audio-track{height:26px;border:1px dashed #435360;background:#172229;color:var(--muted);border-radius:5px;display:flex;align-items:center;gap:6px;padding:3px 8px;font-size:11px;margin-top:5px;overflow:hidden;white-space:nowrap}.audio-track.loaded{background:#233a50;border-color:#547da1;color:#c1dcf6}.inspector .head .chip{background:#273e3a;color:var(--accent)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}.inspector .body{max-height:600px;overflow:auto}.footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px;color:#8397a3;font-size:12px;line-height:1.5}.footer a{font-size:12px;color:#a1bec4}.export-panel{margin-top:13px}.export-panel .body{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.export-panel .field{margin:0;min-width:100px;flex:1}.export-panel .primary{min-height:42px}.message{padding:11px 13px;border-radius:8px;border:1px solid #4c655f;background:#20352f;color:#c1eddd;line-height:1.5;font-size:13px}.message.warn{background:#3b3021;border-color:#6c5737;color:#f5d5a2}.banner{margin-top:12px}.modal{position:fixed;inset:0;z-index:100;background:#000b;display:flex;justify-content:center;align-items:center;padding:16px}.dialog{width:min(560px,100%);max-height:90vh;overflow:auto;background:#192329;border:1px solid #41525c;border-radius:16px;padding:22px;box-shadow:0 24px 70px #0009}.dialog h2{font-size:20px}.progress{height:8px;background:#34434b;border-radius:999px;overflow:hidden}.progress div{height:100%;background:var(--accent);width:0;transition:width .2s}.queue-item{border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;gap:10px;align-items:center;justify-content:space-between}.queue-item .name{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;font-weight:650}.result-video{max-height:240px;width:100%;display:block;background:#0a1014;border-radius:8px;margin-top:8px}.result-card{padding:12px;margin-bottom:5px}.results{display:flex;flex-direction:column;gap:7px}.download{display:inline-flex;align-items:center;gap:5px;background:var(--accent);color:#122a24;border-radius:7px;padding:8px 10px;font-weight:700;font-size:13px;white-space:nowrap}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#283e38;color:#e0fff4;border:1px solid #527e72;padding:12px 16px;border-radius:10px;max-width:90vw;z-index:150;box-shadow:0 5px 30px #0008}.brandmark,.primary,.play{box-shadow:0 0 0 1px #d2fff30a}.queue-count{font-size:11px;padding:2px 6px;background:#3b574f;border-radius:5px;color:var(--accent)}@media(min-width:1500px){.grid{grid-template-columns:280px minmax(0,1fr) 330px}.stage{min-height:420px}.scene-list{max-height:470px}}@media(max-width:1100px){.grid{grid-template-columns:220px minmax(0,1fr)}.inspector{grid-column:1/-1}.inspector .body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-height:unset}.inspector .body .field{margin-bottom:0}.inspector .body .wide{grid-column:span 2}.inspector .body .sep{display:none}.stage{min-height:280px}}@media(max-width:700px){.header{height:auto;padding:12px 14px;flex-wrap:wrap}.brand b{font-size:16px}.brand .tiny{font-size:11px}.toptools{gap:6px}.toptools .hide-phone{display:none}.status{display:none}.wrap{padding:14px 11px}.projectbar{flex-direction:column;align-items:stretch;gap:9px;margin-bottom:12px}.project-title input{font-size:22px}.modes{width:100%}.modes button{flex:1}.grid{display:flex;flex-direction:column;gap:12px}.grid>section,.grid>div{width:100%}.center{order:-1}.stage{min-height:200px;padding:15px 10px 22px}.stage canvas{max-height:420px}.head{padding:11px 12px}.scene-list{flex-direction:row;max-height:unset;overflow:auto}.scene{flex:0 0 145px;flex-direction:column;align-items:stretch;gap:6px;padding:5px}.scene .thumb{width:100%;height:75px}.scene .flex{width:100%}.assetbox{padding:12px}.inspector .body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}.inspector .body .wide{grid-column:1/-1}.timeline-shell{grid-template-columns:42px minmax(0,1fr)}.transport{gap:7px;padding:10px}.time{font-size:11px}.export-panel .body{align-items:stretch;padding:12px}.export-panel .field{flex-basis:40%}.export-panel .primary{flex:1}.footer{display:block}.footer .row{margin-top:7px;flex-wrap:wrap}.dialog{padding:17px}.tiny{font-size:12px}.project-title .tiny{font-size:12px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.panel-toggle{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:6px 10px}
+.media-badge{position:absolute;top:5px;right:5px;font-size:9px;font-weight:750;padding:2px 5px;border-radius:4px;background:#10191f88;color:#d8efe8;border:1px solid #ffffff2b;pointer-events:none}
+.scene .thumb-wrap,.clip .thumb-wrap{position:relative;display:block}
+.scene .thumb-wrap{flex:none}
+.audio-track{cursor:pointer;justify-content:space-between}
+.audio-track .mini-btn{border:1px solid #5a788d;background:#12202a;color:#d7ebfa;font-size:10px;padding:2px 6px;border-radius:4px}
+.tracks{cursor:ew-resize;user-select:none}
+.scene-meta-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.source-tag{font-size:10px;padding:1px 5px;border-radius:4px;background:#273640;color:#b8cbd6}
 </style>
 </head>
 <body>
@@ -15,12 +25,12 @@
 <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7Z" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7Z"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M7 6h14M7 12h14M7 18h14M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16m-10 4v6m4-6v6M6 7l1 14h10l1-14M9 7V3h6v4"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-import" viewBox="0 0 24 24"><path d="M12 17V4m-5 5 5-5 5 5M4 17v4h16v-4"/></symbol>
 </svg>
 <header class="header">
-<div class="brand"><div class="brandmark"><svg class="ico"><use href="#i-film"/></svg></div><div><b>SGE AI <span style="color:var(--accent)">Video Engine</span></b><p class="tiny">Production Studio · V2.1</p></div></div>
+<div class="brand"><div class="brandmark"><svg class="ico"><use href="#i-film"/></svg></div><div><b>SGE AI <span style="color:var(--accent)">Video Engine</span></b><p class="tiny">Production Studio · V2.2</p></div></div>
 <div class="toptools"><span class="status" id="saved">Penyimpanan lokal</span><button id="importBtn" class="small hide-phone"><svg class="ico"><use href="#i-import"/></svg> Import</button><button id="saveBtn" class="small">Simpan JSON</button><button id="queueBtn" class="small"><svg class="ico"><use href="#i-list"/></svg> Antrean <span id="queueCount" class="queue-count">0</span></button><button id="quickRender" class="small primary"><svg class="ico"><use href="#i-download"/></svg> Render</button></div>
 </header>
 <main class="wrap">
 <div class="projectbar"><div class="project-title"><div class="tiny muted">PROYEK AKTIF</div><input id="title" aria-label="Judul proyek" maxlength="120" value="Perjalanan menuju cahaya"><div id="projectMeta" class="tiny muted">6 scene · 01:00 · 16:9</div></div><div class="modes" aria-label="Mode produksi"><button id="storyMode" class="active">Cerita</button><button id="adMode">Iklan</button></div></div>
-<section class="panel" style="margin-bottom:14px"><div class="head"><h2>AI Director &amp; Voice Studio</h2><span class="chip">API opsional · Render lokal</span></div><div class="body stack"><label>Master prompt</label><textarea id="aiPrompt" placeholder="Masukkan cerita atau konsep iklan..."></textarea><div class="pair"><div><label>Gemini API key (sesi ini)</label><input id="aiKey" type="password" autocomplete="off"></div><div><label>Model perencanaan</label><input id="aiModel" value="gemini-2.5-flash"></div><div><label>Durasi total (detik)</label><input id="aiDuration" type="number" min="5" max="600" value="60"></div><div><label>Durasi clip (detik)</label><input id="aiClip" type="number" min="2" max="60" value="10"></div><div><label>Model TTS</label><input id="ttsModel" value="gemini-2.5-flash-preview-tts"></div><div><label>Suara</label><select id="ttsVoice"><option>Kore</option><option>Puck</option><option>Charon</option><option>Aoede</option></select></div></div><div class="row" style="flex-wrap:wrap"><button id="aiGenerate" class="primary">Generate production plan</button><button id="aiVoice">Generate narasi audio</button><button id="aiMix">Campur narasi + musik</button><button id="aiMusic">Unggah musik</button><button id="aiCancel">Batalkan AI</button></div><input id="musicFile" type="file" accept="audio/*" class="hide"><div class="pair"><div><label>Volume musik (%)</label><input id="musicGain" type="number" min="0" max="100" value="15"></div><div><label>Volume narasi (%)</label><input id="voiceGain" type="number" min="0" max="100" value="90"></div></div><p id="aiStatus" class="smalltext muted" role="status">API mengikuti kuota akun. Tanpa API, import JSON dan upload aset tetap tersedia. Video generatif asli harus diunggah sebagai klip.</p></div></section>
+<details class="panel" id="aiDetails" style="margin-bottom:14px"><summary class="head" style="cursor:pointer;list-style:none"><div class="row"><h2>AI Director &amp; Voice Studio</h2><span class="chip" id="aiSourceChip">API opsional · Render lokal</span></div><span class="tiny muted" id="aiToggleHint">Klik untuk buka</span></summary><div class="body stack"><label>Master prompt</label><textarea id="aiPrompt" placeholder="Masukkan cerita atau konsep iklan..."></textarea><div class="pair"><div><label>Gemini API key (sesi ini)</label><input id="aiKey" type="password" autocomplete="off"></div><div><label>Model perencanaan</label><input id="aiModel" value="gemini-2.5-flash"></div><div><label>Durasi total (detik)</label><input id="aiDuration" type="number" min="5" max="600" value="60"></div><div><label>Durasi clip (detik)</label><input id="aiClip" type="number" min="2" max="60" value="10"></div><div><label>Model TTS</label><input id="ttsModel" value="gemini-2.5-flash-preview-tts"></div><div><label>Suara</label><select id="ttsVoice"><option>Kore</option><option>Puck</option><option>Charon</option><option>Aoede</option></select></div></div><div class="row" style="flex-wrap:wrap"><button id="aiGenerate" class="primary">Generate production plan</button><button id="aiVoice">Generate narasi audio</button><button id="aiMix">Campur narasi + musik</button><button id="aiMusic">Unggah musik</button><button id="aiCancel">Batalkan AI</button></div><input id="musicFile" type="file" accept="audio/*" class="hide"><div class="pair"><div><label>Volume musik (%)</label><input id="musicGain" type="number" min="0" max="100" value="15"></div><div><label>Volume narasi (%)</label><input id="voiceGain" type="number" min="0" max="100" value="90"></div></div><p id="aiStatus" class="smalltext muted" role="status">API mengikuti kuota akun. Tanpa API, import JSON dan upload aset tetap tersedia. Video generatif asli harus diunggah sebagai klip.</p></div></details>
 <div class="grid">
 <section class="panel library">
 <div class="head"><h2>Scene &amp; Aset</h2><button class="small" id="addScene" title="Tambah scene"><svg class="ico"><use href="#i-plus"/></svg> Scene</button></div>
@@ -30,7 +40,7 @@
 <button class="upload" id="addImages"><svg class="ico"><use href="#i-image"/></svg> Unggah gambar</button>
 <button class="upload" id="replaceImage"><svg class="ico"><use href="#i-image"/></svg> Ganti gambar scene</button>
 <button class="upload" id="addVideo">Unggah klip video ke scene</button><input id="videoFile" type="file" accept="video/*" class="hide"><button class="upload" id="addAudio"><svg class="ico"><use href="#i-audio"/></svg> Audio / voice-over</button>
-<div id="audioInfo" class="smalltext muted">Belum ada audio</div><button id="removeAudio" class="small danger hide">Hapus audio</button>
+<div id="audioInfo" class="smalltext muted">Belum ada audio</div><div class="row"><button id="muteAudio" class="small hide flex">Bisukan</button><button id="removeAudio" class="small danger hide flex">Hapus audio</button></div>
 <p class="tiny muted">Gambar dan audio diproses di perangkat, tidak dikirim ke server.</p>
 </div>
 </section>
@@ -610,7 +620,7 @@ const C = $("preview"), cx = C.getContext("2d", { alpha: false });
 let project, selected = 0, current = 0, playing = false, raf = 0, startAt = 0, seekAt = 0;
 let busy = false, cancelled = false, activeAbort = null, queue = [], renderLinks = [], saveTimer = 0, toastTimer = 0;
 let previewImages = new Map(), previewVersion = 0;
-let aiAbort = null, voiceBuffer = null, musicBuffer = null;
+let aiAbort = null, voiceBuffer = null, musicBuffer = null, audioMuted = false, scrubbing = false;
 
 const clone = o => JSON.parse(JSON.stringify(o));
 const total = (p = project) => MathUtils.totalDuration(p);
@@ -744,7 +754,7 @@ function drawPreview() {
 function setAudio() {
   const a = $("previewAudio");
   a.pause(); a.removeAttribute("src");
-  if (project.audio) { a.src = project.audio.data; a.volume = project.volume / 100; }
+  if (project.audio) { a.src = project.audio.data; a.muted = audioMuted; a.volume = project.volume / 100; }
 }
 
 function stopPlayback() {
@@ -762,7 +772,7 @@ function play() {
   playing = true; startAt = performance.now(); seekAt = current;
   const a = $("previewAudio");
   if (project.audio && (!project.audio.duration || current < project.audio.duration)) {
-    try { a.currentTime = current; a.play().catch(() => {}); } catch {}
+    try { a.currentTime = current; a.muted = audioMuted; a.play().catch(() => {}); } catch {}
   }
   setIcon($("play"), "pause");
   $("play").setAttribute("aria-label", "Jeda");
@@ -809,10 +819,21 @@ function renderUI() {
     const b = document.createElement("button");
     b.className = "scene" + (i === selected ? " active" : "");
     b.setAttribute("aria-label", `Scene ${i + 1}: ${s.title}`);
+    const thumbWrap = document.createElement("span"); thumbWrap.className = "thumb-wrap";
     const im = document.createElement("img"); im.className = "thumb"; im.src = thumb; im.alt = "";
+    thumbWrap.append(im);
+    if (s.video || s.image) {
+      const badge = textNode("span", s.video ? "VID" : "IMG", "media-badge");
+      thumbWrap.append(badge);
+    }
     const block = document.createElement("div"); block.className = "flex";
-    block.append(textNode("div", s.title, "name"), textNode("div", `${String(i + 1).padStart(2, "0")} · ${s.duration.toFixed(s.duration % 1 ? 1 : 0)}s`, "tiny"));
-    b.append(im, block); b.onclick = () => selectScene(i); sl.append(b);
+    const metaRow = document.createElement("div"); metaRow.className = "scene-meta-row";
+    metaRow.append(
+      textNode("div", `${String(i + 1).padStart(2, "0")} · ${s.duration.toFixed(s.duration % 1 ? 1 : 0)}s`, "tiny"),
+      textNode("span", s.video ? "Klip (bisu)" : s.image ? "Foto" : "Art", "source-tag")
+    );
+    block.append(textNode("div", s.title, "name"), metaRow);
+    b.append(thumbWrap, block); b.onclick = () => selectScene(i); sl.append(b);
 
     const clip = document.createElement("button");
     clip.className = "clip" + (i === selected ? " active" : "");
@@ -839,8 +860,20 @@ function renderUI() {
   $("deleteScene").disabled = project.scenes.length <= 1;
   $("audioInfo").textContent = project.audio ? `${project.audio.name} · ${fmt(project.audio.duration)}` : "Belum ada audio";
   $("removeAudio").classList.toggle("hide", !project.audio);
+  $("muteAudio").classList.toggle("hide", !project.audio);
+  $("muteAudio").textContent = audioMuted ? "Bunyikan" : "Bisukan";
   $("audioTrack").classList.toggle("loaded", !!project.audio);
-  $("audioTrack").replaceChildren(textNode("span", project.audio ? `♫ ${project.audio.name}` : "♫ Tambahkan narasi atau musik"));
+  const at = $("audioTrack"); at.replaceChildren();
+  if (project.audio) {
+    const kind = project.audio.name.includes("mix") ? "MIX" : "FILE";
+    at.append(textNode("span", `♫ ${project.audio.name} [${kind}]${audioMuted ? " · BISU" : ""}`));
+    const btn = textNode("button", audioMuted ? "Unmute" : "Mute", "mini-btn");
+    btn.type = "button";
+    btn.onclick = ev => { ev.stopPropagation(); toggleMute(); };
+    at.append(btn);
+  } else {
+    at.append(textNode("span", "♫ Tambahkan narasi atau musik"));
+  }
   drawPreview();
   checkCodec();
 }
@@ -1041,7 +1074,7 @@ $("ratio").onchange = () => { project.ratio = $("ratio").value; changed(); };
 $("quality").onchange = () => { project.quality = Number($("quality").value); changed(); };
 $("fps").onchange = () => { project.fps = Number($("fps").value); changed(); };
 $("format").onchange = () => { project.format = $("format").value; changed(); };
-$("volume").oninput = () => { project.volume = Number($("volume").value); $("volLabel").textContent = `${project.volume}%`; $("previewAudio").volume = project.volume / 100; dirty(); };
+$("volume").oninput = () => { project.volume = Number($("volume").value); $("volLabel").textContent = `${project.volume}%`; $("previewAudio").volume = project.volume / 100; $("previewAudio").muted = audioMuted; dirty(); };
 
 editField("sceneTitle", "title", v => v.trim() || "Scene");
 editField("sceneDuration", "duration", v => MathUtils.clamp(v, 1, 600, 10));
@@ -1132,7 +1165,7 @@ $("directorPrompt").onclick = async () => {
 
 $("downloadSelf").onclick = () => {
   const html = "<!doctype html>\n" + document.documentElement.outerHTML;
-  downloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), "SGE_AI_Video_Engine_V2.1.html");
+  downloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), "SGE_AI_Video_Engine_V2.2.html");
   toast("File HTML siap diunduh.");
 };
 
@@ -1196,12 +1229,52 @@ $("musicFile").onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
     const ac = AudioEngine.createContext();
     try { musicBuffer = await ac.decodeAudioData(await f.arrayBuffer()); } finally { await ac.close(); }
-    aiStatus("Musik siap. Klik Campur narasi + musik.");
+    aiStatus("Musik siap. Klik Campur narasi + musik."); toast("Musik siap dicampur.");
   } catch (err) { aiStatus(err.message); }
 };
 $("aiMix").onclick = () => aiJob(applyMix);
 
 window.addEventListener("beforeunload", e => { if (busy) { e.preventDefault(); e.returnValue = ""; } });
+
+function toggleMute() {
+  audioMuted = !audioMuted;
+  const a = $("previewAudio");
+  a.muted = audioMuted;
+  renderUI();
+  toast(audioMuted ? "Audio preview dibisukan." : "Audio preview aktif.");
+}
+$("muteAudio").onclick = toggleMute;
+$("audioTrack").onclick = () => { if (!project.audio) $("addAudio").click(); else toggleMute(); };
+
+$("aiDetails").addEventListener("toggle", () => {
+  $("aiToggleHint").textContent = $("aiDetails").open ? "Klik untuk tutup" : "Klik untuk buka";
+});
+
+function seekFromTrackEvent(ev) {
+  const rect = $("clips").getBoundingClientRect();
+  if (!rect.width) return;
+  const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+  stopPlayback();
+  current = ratio * Math.max(0.01, total());
+  drawPreview();
+}
+$("clips").addEventListener("pointerdown", ev => {
+  if (ev.target.closest("button.clip") && !ev.shiftKey) return;
+  scrubbing = true;
+  $("clips").setPointerCapture?.(ev.pointerId);
+  seekFromTrackEvent(ev);
+});
+$("clips").addEventListener("pointermove", ev => { if (scrubbing) seekFromTrackEvent(ev); });
+$("clips").addEventListener("pointerup", () => { scrubbing = false; });
+$("clips").addEventListener("pointercancel", () => { scrubbing = false; });
+
+document.addEventListener("keydown", ev => {
+  if (ev.key !== "Escape") return;
+  if (!$("helpModal").classList.contains("hide")) $("helpModal").classList.add("hide");
+  if (!$("queueModal").classList.contains("hide")) $("queueModal").classList.add("hide");
+  if (!busy && !$("renderModal").classList.contains("hide")) $("renderModal").classList.add("hide");
+});
+
 
 (async () => {
   project = await restore() || preset("story");
