@@ -25,7 +25,7 @@
 <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7Z" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7Z"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M7 6h14M7 12h14M7 18h14M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16m-10 4v6m4-6v6M6 7l1 14h10l1-14M9 7V3h6v4"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-import" viewBox="0 0 24 24"><path d="M12 17V4m-5 5 5-5 5 5M4 17v4h16v-4"/></symbol>
 </svg>
 <header class="header">
-<div class="brand"><div class="brandmark"><svg class="ico"><use href="#i-film"/></svg></div><div><b>SGE AI <span style="color:var(--accent)">Video Engine</span></b><p class="tiny">Production Studio · V2.2</p></div></div>
+<div class="brand"><div class="brandmark"><svg class="ico"><use href="#i-film"/></svg></div><div><b>SGE AI <span style="color:var(--accent)">Video Engine</span></b><p class="tiny">Production Studio · V2.4</p></div></div>
 <div class="toptools"><span class="status" id="saved">Penyimpanan lokal</span><button id="importBtn" class="small hide-phone"><svg class="ico"><use href="#i-import"/></svg> Import</button><button id="saveBtn" class="small">Simpan JSON</button><button id="queueBtn" class="small"><svg class="ico"><use href="#i-list"/></svg> Antrean <span id="queueCount" class="queue-count">0</span></button><button id="quickRender" class="small primary"><svg class="ico"><use href="#i-download"/></svg> Render</button></div>
 </header>
 <main class="wrap">
@@ -74,9 +74,9 @@
 <div class="field"><label for="fit">Penyesuaian gambar</label><select id="fit"><option value="cover">Isi layar</option><option value="contain">Tampilkan utuh</option></select></div>
 <div class="field wide"><label for="caption">Teks / subtitle</label><textarea id="caption" maxlength="350" placeholder="Teks yang muncul dalam video…"></textarea><p class="tiny muted" style="margin-top:6px">Teks otomatis dirender ke video.</p></div>
 <div class="field wide"><label>Narasi scene</label><textarea id="sceneNarration"></textarea><label>Prompt visual</label><textarea id="sceneVisual"></textarea></div><div class="field wide"><label for="captionStyle">Gaya teks</label><select id="captionStyle"><option value="subtitle">Subtitle bawah</option><option value="headline">Headline</option><option value="none">Sembunyikan teks</option></select></div>
-<div class="field wide row"><button class="icon" id="moveUp" title="Pindah sebelum" aria-label="Pindah sebelum"><svg class="ico"><use href="#i-up"/></svg></button><button class="icon" id="moveDown" title="Pindah sesudah" aria-label="Pindah sesudah"><svg class="ico"><use href="#i-down"/></svg></button><button class="icon" id="duplicate" title="Duplikat" aria-label="Duplikat"><svg class="ico"><use href="#i-copy"/></svg></button><button class="icon danger" id="deleteScene" title="Hapus scene" aria-label="Hapus scene"><svg class="ico"><use href="#i-trash"/></svg></button></div>
+<div class="field wide row"><button class="icon" id="moveUp" title="Pindah sebelum" aria-label="Pindah sebelum"><svg class="ico"><use href="#i-up"/></svg></button><button class="icon" id="moveDown" title="Pindah sesudah" aria-label="Pindah sesudah"><svg class="ico"><use href="#i-down"/></svg></button><button class="icon" id="duplicate" title="Duplikat" aria-label="Duplikat"><svg class="ico"><use href="#i-copy"/></svg></button><button class="small danger flex" id="deleteScene" title="Hapus scene" aria-label="Hapus scene"><svg class="ico"><use href="#i-trash"/></svg> Hapus scene</button></div>
 <div class="sep"></div>
-<div class="field wide"><label for="targetDuration">Target durasi proyek</label><select id="targetDuration"><option value="">Pilih durasi</option><option value="15">15 detik</option><option value="30">30 detik</option><option value="60">1 menit</option><option value="360">6 menit</option><option value="480">8 menit</option><option value="600">10 menit</option></select><button class="small" id="applyDuration" style="width:100%;margin-top:8px">Sesuaikan durasi scene</button><p class="tiny muted" style="margin-top:7px">Pembagian durasi merata, tidak menambah adegan baru.</p></div>
+<div class="field wide"><div class="pair"><div><label for="targetSceneCount">Jumlah scene</label><input id="targetSceneCount" type="number" min="1" max="300" value="6"></div><div><label for="totalPerScene">Total durasi / scene (dtk)</label><input id="totalPerScene" type="number" min="1" max="600" step="0.5" value="10"></div></div><button class="small primary" id="applySceneLayout" style="width:100%;margin-top:8px">Terapkan jumlah &amp; durasi scene</button><p class="tiny muted" style="margin-top:7px">Mengatur jumlah scene sekaligus membagi total durasi per scene secara merata.</p></div><div class="field wide"><label for="targetDuration">Target durasi proyek</label><select id="targetDuration"><option value="">Pilih durasi</option><option value="15">15 detik</option><option value="30">30 detik</option><option value="60">1 menit</option><option value="360">6 menit</option><option value="480">8 menit</option><option value="600">10 menit</option></select><button class="small" id="applyDuration" style="width:100%;margin-top:8px">Sesuaikan durasi scene</button><p class="tiny muted" style="margin-top:7px">Pembagian durasi merata, tidak menambah adegan baru.</p></div>
 <div class="field wide"><label for="volume">Volume audio <span id="volLabel" class="muted">80%</span></label><input id="volume" type="range" min="0" max="100" value="80"></div>
 <button class="small wide" id="directorPrompt">Salin prompt AI Director</button>
 </div></section>
@@ -757,10 +757,42 @@ function setAudio() {
   if (project.audio) { a.src = project.audio.data; a.muted = audioMuted; a.volume = project.volume / 100; }
 }
 
+
+function pauseAllPreviewVideos() {
+  for (const [k, v] of previewImages.entries()) {
+    if (k.endsWith(":video") && !v.paused) {
+      try { v.pause(); } catch {}
+    }
+  }
+}
+
+function syncPreviewVideos(t, shouldPlay = false) {
+  const dur = Math.max(0.01, total());
+  const info = MathUtils.seekScene(project, Math.min(t, dur - 0.001));
+  const activeKey = `${info.s.id}:video`;
+  for (const [k, v] of previewImages.entries()) {
+    if (!k.endsWith(":video")) continue;
+    if (k === activeKey) {
+      const target = Math.min(info.local, Math.max(0, (v.duration || 0) - 0.05));
+      if (Number.isFinite(target) && Math.abs(v.currentTime - target) > (shouldPlay ? 0.35 : 0.04)) {
+        try { v.currentTime = target; } catch {}
+      }
+      if (shouldPlay && v.paused && v.currentTime < (v.duration || 0) - 0.1) {
+        v.play().catch(() => {});
+      } else if (!shouldPlay && !v.paused) {
+        try { v.pause(); } catch {}
+      }
+    } else if (!v.paused) {
+      try { v.pause(); } catch {}
+    }
+  }
+}
+
 function stopPlayback() {
   playing = false;
   cancelAnimationFrame(raf);
   $("previewAudio").pause();
+  pauseAllPreviewVideos();
   setIcon($("play"), "play");
   $("play").setAttribute("aria-label", "Putar");
 }
@@ -776,9 +808,11 @@ function play() {
   }
   setIcon($("play"), "pause");
   $("play").setAttribute("aria-label", "Jeda");
+  syncPreviewVideos(current, true);
   const tick = () => {
     if (!playing) return;
     current = Math.min(dur, seekAt + (performance.now() - startAt) / 1000);
+    syncPreviewVideos(current, true);
     drawPreview();
     if (current >= dur) { stopPlayback(); return; }
     raf = requestAnimationFrame(tick);
@@ -858,6 +892,8 @@ function renderUI() {
   $("moveUp").disabled = selected === 0;
   $("moveDown").disabled = selected === project.scenes.length - 1;
   $("deleteScene").disabled = project.scenes.length <= 1;
+  $("targetSceneCount").value = project.scenes.length;
+  $("totalPerScene").value = project.scenes.length ? Number((total() / project.scenes.length).toFixed(2)) : 10;
   $("audioInfo").textContent = project.audio ? `${project.audio.name} · ${fmt(project.audio.duration)}` : "Belum ada audio";
   $("removeAudio").classList.toggle("hide", !project.audio);
   $("muteAudio").classList.toggle("hide", !project.audio);
@@ -878,7 +914,7 @@ function renderUI() {
   checkCodec();
 }
 
-function selectScene(i) { stopPlayback(); selected = i; current = startOf(i) + Math.min(.8, project.scenes[i].duration * .25); renderUI(); }
+function selectScene(i) { stopPlayback(); selected = i; current = startOf(i) + Math.min(.8, project.scenes[i].duration * .25); syncPreviewVideos(current, false); renderUI(); }
 function changed(resetTime = false) { stopPlayback(); if (resetTime) current = startOf(selected) + Math.min(.8, project.scenes[selected].duration * .25); renderUI(); dirty(); }
 function switchMode(mode) {
   if (project.mode === mode) return;
@@ -1084,9 +1120,40 @@ editField("sceneNarration", "narration"); editField("sceneVisual", "visualPrompt
 
 $("addScene").onclick = () => { if (addNew(scene("Scene baru", "", project.mode === "ad" ? "ad" : "mountain", 5))) { changed(true); refreshImages(); } };
 $("duplicate").onclick = () => { const s = clone(project.scenes[selected]); s.id = MathUtils.uid(); s.title += " — salinan"; if (addNew(s)) { changed(true); refreshImages(); } };
-$("deleteScene").onclick = () => { if (project.scenes.length <= 1) return; project.scenes.splice(selected, 1); selected = Math.min(selected, project.scenes.length - 1); changed(true); };
+$("deleteScene").onclick = () => { if (project.scenes.length <= 1) { toast("Minimal harus ada 1 scene."); return; } const removed = project.scenes[selected]?.title || `Scene ${selected + 1}`; project.scenes.splice(selected, 1); selected = Math.min(selected, project.scenes.length - 1); changed(true); refreshImages(); toast(`Scene "${removed}" dihapus.`); };
 function move(d) { const i = selected + d; if (i < 0 || i >= project.scenes.length) return; [project.scenes[i], project.scenes[selected]] = [project.scenes[selected], project.scenes[i]]; selected = i; changed(true); }
 $("moveUp").onclick = () => move(-1); $("moveDown").onclick = () => move(1);
+
+$("applySceneLayout").onclick = () => {
+  const targetCount = Math.round(MathUtils.clamp($("targetSceneCount").value, 1, Config.MAX_SCENES, project.scenes.length));
+  const perSceneDur = MathUtils.clamp($("totalPerScene").value, 1, 600, 10);
+  if (targetCount * perSceneDur > Config.MAX_DURATION) {
+    toast("Total durasi melebihi batas 30 menit.");
+    return;
+  }
+  const baseArt = project.mode === "ad" ? "ad" : "mountain";
+  const nextScenes = [];
+  for (let i = 0; i < targetCount; i++) {
+    const existing = project.scenes[i];
+    if (existing) {
+      nextScenes.push({ ...existing, duration: perSceneDur });
+    } else {
+      const template = project.scenes[i % project.scenes.length];
+      nextScenes.push({
+        ...clone(template),
+        id: MathUtils.uid(),
+        title: `Scene ${i + 1}`,
+        duration: perSceneDur,
+        video: null
+      });
+    }
+  }
+  project.scenes = nextScenes;
+  selected = Math.min(selected, project.scenes.length - 1);
+  changed(true);
+  refreshImages();
+  toast(`Diatur ke ${targetCount} scene · ${perSceneDur}s/scene (total ${fmt(total())}).`);
+};
 
 $("applyDuration").onclick = () => {
   const target = Number($("targetDuration").value);
@@ -1098,8 +1165,8 @@ $("applyDuration").onclick = () => {
 };
 
 $("play").onclick = play;
-$("reset").onclick = () => { stopPlayback(); current = 0; drawPreview(); };
-$("seek").oninput = () => { stopPlayback(); current = Number($("seek").value); drawPreview(); };
+$("reset").onclick = () => { stopPlayback(); current = 0; syncPreviewVideos(current, false); drawPreview(); };
+$("seek").oninput = () => { stopPlayback(); current = Number($("seek").value); syncPreviewVideos(current, false); drawPreview(); };
 
 $("addImages").onclick = () => $("imageInput").click();
 $("replaceImage").onclick = () => $("replaceInput").click();
@@ -1165,7 +1232,7 @@ $("directorPrompt").onclick = async () => {
 
 $("downloadSelf").onclick = () => {
   const html = "<!doctype html>\n" + document.documentElement.outerHTML;
-  downloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), "SGE_AI_Video_Engine_V2.2.html");
+  downloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), "SGE_AI_Video_Engine_V2.4.html");
   toast("File HTML siap diunduh.");
 };
 
@@ -1190,7 +1257,8 @@ $("aiGenerate").onclick = () => aiJob(async signal => {
     contents: [{ parts: [{ text: `Buat JSON production plan dari ide berikut: ${prompt}. Mode ${project.mode}, rasio ${project.ratio}. Tepat ${count} scene. Setiap scene memiliki title, duration, narration, visualPrompt, caption, motion (zoom,out,left,right,float,static), effect (none,particles,sweep,mist,vignette), transition (fade,cut). Narasi bahasa sesuai prompt, sekitar 2 kata per detik. Visual prompt ulangi ciri karakter, pakaian, lokasi dan pencahayaan untuk kontinuitas. Root title, scenes. Jangan mengarang klaim produk.` }] }],
     generationConfig: { responseMimeType: "application/json" }
   }, signal);
-  const raw = JSON.parse(parts.map(x => x.text || "").join(""));
+  const rawText = parts.map(x => x.text || "").join("").trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+  const raw = JSON.parse(rawText);
   if (!Array.isArray(raw.scenes) || raw.scenes.length !== count) throw new Error("Jumlah scene respons AI tidak sesuai; coba ulang atau ubah durasi clip.");
   raw.scenes.forEach((s, i) => { s.duration = i === count - 1 ? dur - clip * i : clip; });
   if (raw.scenes.at(-1).duration < 1) throw new Error("Durasi akhir kurang dari 1 detik");
@@ -1256,6 +1324,7 @@ function seekFromTrackEvent(ev) {
   const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
   stopPlayback();
   current = ratio * Math.max(0.01, total());
+  syncPreviewVideos(current, false);
   drawPreview();
 }
 $("clips").addEventListener("pointerdown", ev => {
