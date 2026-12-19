@@ -16,7 +16,7 @@
 .tracks{cursor:ew-resize;user-select:none}
 .scene-meta-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .source-tag{font-size:10px;padding:1px 5px;border-radius:4px;background:#273640;color:#b8cbd6}
-</style>
+dialog.confirm{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);padding:20px;max-width:min(440px,92vw)}dialog.confirm::backdrop{background:#000b}dialog.confirm .row{justify-content:flex-end;margin-top:16px}.quickstart{margin-bottom:14px}.quickstart .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}.step{background:var(--inset);border:1px solid var(--line);border-radius:10px;padding:13px;display:flex;flex-direction:column;gap:8px}.step .n{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#102b24;font-weight:800;display:grid;place-items:center;font-size:13px}.step h3{font-size:14px}.quickstart .qs-actions{padding:0 14px 14px;display:flex;gap:8px;flex-wrap:wrap}.hint{margin-top:6px;line-height:1.45;color:#9fb2bd}.hint a,.helptext a{text-decoration:underline}.helptext{line-height:1.5;margin:-2px 0 4px}body.dragging::after{content:"Lepaskan gambar di sini untuk menambah scene";position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#0b1014e6;border:3px dashed var(--accent);color:var(--accent);font-size:20px;font-weight:700;text-align:center;padding:20px}.faq{border-top:1px solid var(--line);padding-top:10px}.faq b{display:block;margin-bottom:3px}@media(max-width:700px){.quickstart .steps{grid-template-columns:1fr}}</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -25,12 +25,13 @@
 <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7Z" fill="currentColor"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7Z"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M7 6h14M7 12h14M7 18h14M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16m-10 4v6m4-6v6M6 7l1 14h10l1-14M9 7V3h6v4"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-import" viewBox="0 0 24 24"><path d="M12 17V4m-5 5 5-5 5 5M4 17v4h16v-4"/></symbol>
 </svg>
 <header class="header">
-<div class="brand"><div class="brandmark"><svg class="ico"><use href="#i-film"/></svg></div><div><b>SGE AI <span style="color:var(--accent)">Video Engine</span></b><p class="tiny">Production Studio · V2.4</p></div></div>
-<div class="toptools"><span class="status" id="saved">Penyimpanan lokal</span><button id="importBtn" class="small hide-phone"><svg class="ico"><use href="#i-import"/></svg> Import</button><button id="saveBtn" class="small">Simpan JSON</button><button id="queueBtn" class="small"><svg class="ico"><use href="#i-list"/></svg> Antrean <span id="queueCount" class="queue-count">0</span></button><button id="quickRender" class="small primary"><svg class="ico"><use href="#i-download"/></svg> Render</button></div>
+<div class="brand"><div class="brandmark"><svg class="ico"><use href="#i-film"/></svg></div><div><b>SGE AI <span style="color:var(--accent)">Video Engine</span></b><p class="tiny">Production Studio · V2.5</p></div></div>
+<div class="toptools"><span class="status" id="saved" title="Proyek disimpan otomatis di browser dan perangkat ini saja. Pindah HP atau browser? Klik Cadangkan lalu Import di sana.">Tersimpan otomatis</span><button id="importBtn" class="small hide-phone"><svg class="ico"><use href="#i-import"/></svg> Import</button><button id="saveBtn" class="small" title="Unduh cadangan proyek (beserta gambar &amp; audio) sebagai file JSON. Berguna untuk pindah perangkat atau berjaga-jaga.">Cadangkan</button><button id="queueBtn" class="small"><svg class="ico"><use href="#i-list"/></svg> Antrean <span id="queueCount" class="queue-count">0</span></button><button id="quickRender" class="small primary"><svg class="ico"><use href="#i-download"/></svg> Render</button></div>
 </header>
 <main class="wrap">
 <div class="projectbar"><div class="project-title"><div class="tiny muted">PROYEK AKTIF</div><input id="title" aria-label="Judul proyek" maxlength="120" value="Perjalanan menuju cahaya"><div id="projectMeta" class="tiny muted">6 scene · 01:00 · 16:9</div></div><div class="modes" aria-label="Mode produksi"><button id="storyMode" class="active">Cerita</button><button id="adMode">Iklan</button></div></div>
-<details class="panel" id="aiDetails" style="margin-bottom:14px"><summary class="head" style="cursor:pointer;list-style:none"><div class="row"><h2>AI Director &amp; Voice Studio</h2><span class="chip" id="aiSourceChip">API opsional · Render lokal</span></div><span class="tiny muted" id="aiToggleHint">Klik untuk buka</span></summary><div class="body stack"><label>Master prompt</label><textarea id="aiPrompt" placeholder="Masukkan cerita atau konsep iklan..."></textarea><div class="pair"><div><label>Gemini API key (sesi ini)</label><input id="aiKey" type="password" autocomplete="off"></div><div><label>Model perencanaan</label><input id="aiModel" value="gemini-2.5-flash"></div><div><label>Durasi total (detik)</label><input id="aiDuration" type="number" min="5" max="600" value="60"></div><div><label>Durasi clip (detik)</label><input id="aiClip" type="number" min="2" max="60" value="10"></div><div><label>Model TTS</label><input id="ttsModel" value="gemini-2.5-flash-preview-tts"></div><div><label>Suara</label><select id="ttsVoice"><option>Kore</option><option>Puck</option><option>Charon</option><option>Aoede</option></select></div></div><div class="row" style="flex-wrap:wrap"><button id="aiGenerate" class="primary">Generate production plan</button><button id="aiVoice">Generate narasi audio</button><button id="aiMix">Campur narasi + musik</button><button id="aiMusic">Unggah musik</button><button id="aiCancel">Batalkan AI</button></div><input id="musicFile" type="file" accept="audio/*" class="hide"><div class="pair"><div><label>Volume musik (%)</label><input id="musicGain" type="number" min="0" max="100" value="15"></div><div><label>Volume narasi (%)</label><input id="voiceGain" type="number" min="0" max="100" value="90"></div></div><p id="aiStatus" class="smalltext muted" role="status">API mengikuti kuota akun. Tanpa API, import JSON dan upload aset tetap tersedia. Video generatif asli harus diunggah sebagai klip.</p></div></details>
+<section class="panel quickstart hide" id="quickstart" aria-label="Langkah cepat"><div class="head"><div><h2>Mulai dalam 3 langkah</h2><p class="tiny muted">Yang tampil sekarang adalah proyek contoh. Ganti dengan gambar Anda sendiri.</p></div></div><div class="steps"><div class="step"><span class="n">1</span><h3>Tambahkan gambar</h3><p class="smalltext muted">Satu gambar = satu scene. Anda juga bisa menyeret gambar langsung ke halaman ini.</p><button class="small primary" id="qsAddImages">Unggah gambar</button></div><div class="step"><span class="n">2</span><h3>Tulis teks &amp; atur</h3><p class="smalltext muted">Klik scene di daftar kiri, lalu isi "Teks / subtitle" di panel kanan. Suara itu opsional: unggah audio sendiri atau pakai AI.</p></div><div class="step"><span class="n">3</span><h3>Render &amp; unduh</h3><p class="smalltext muted">Tekan Putar untuk pratinjau, lalu "Render video". Prosesnya selama durasi video. Setelah itu klik Unduh.</p></div></div><div class="qs-actions"><button class="small" id="qsClose">Mengerti</button><button class="small ghost" id="qsNever">Jangan tampilkan lagi</button></div></section>
+<details class="panel" id="aiDetails" style="margin-bottom:14px"><summary class="head" style="cursor:pointer;list-style:none"><div class="row"><h2>AI Director &amp; Voice Studio</h2><span class="chip" id="aiSourceChip">API opsional · Render lokal</span></div><span class="tiny muted" id="aiToggleHint">Klik untuk buka</span></summary><div class="body stack"><p class="smalltext muted helptext">Fitur AI ini <b>opsional</b>. Anda tetap bisa membuat video tanpanya. AI hanya membantu menyusun rencana scene dan membacakan narasi. AI tidak membuat gambar atau video baru. Tanpa API key? Klik "Salin prompt AI Director" di panel kanan, tempel ke Gemini atau ChatGPT, lalu "Import" hasil JSON-nya.</p><label>Master prompt</label><textarea id="aiPrompt" placeholder="Masukkan cerita atau konsep iklan..."></textarea><div class="pair"><div><label for="aiKey">Gemini API key (sesi ini)</label><p class="tiny muted helptext">Kunci akses ke layanan Gemini milik Google. Cara dapat: buka <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>, masuk dengan akun Google, pilih Create API key, lalu salin dan tempel di sini. Kuota gratis tergantung ketentuan Google. Kunci tidak disimpan di proyek dan hilang saat tab ditutup.</p><input id="aiKey" type="password" autocomplete="new-password" spellcheck="false" autocapitalize="off"></div><div><label>Model perencanaan</label><input id="aiModel" value="gemini-2.5-flash"></div><div><label>Durasi total (detik)</label><input id="aiDuration" type="number" min="5" max="600" value="60"></div><div><label>Durasi clip (detik)</label><input id="aiClip" type="number" min="2" max="60" value="10"></div><div><label>Model TTS</label><input id="ttsModel" value="gemini-2.5-flash-preview-tts"></div><div><label>Suara</label><select id="ttsVoice"><option>Kore</option><option>Puck</option><option>Charon</option><option>Aoede</option></select></div></div><div class="row" style="flex-wrap:wrap"><button id="aiGenerate" class="primary">Generate production plan</button><button id="aiVoice">Generate narasi audio</button><button id="aiMix">Campur narasi + musik</button><button id="aiMusic">Unggah musik</button><button id="aiCancel">Batalkan AI</button></div><input id="musicFile" type="file" accept="audio/*" class="hide"><div class="pair"><div><label>Volume musik (%)</label><input id="musicGain" type="number" min="0" max="100" value="15"></div><div><label>Volume narasi (%)</label><input id="voiceGain" type="number" min="0" max="100" value="90"></div></div><p id="aiStatus" class="smalltext muted" role="status">API mengikuti kuota akun. Tanpa API, import JSON dan upload aset tetap tersedia. Video generatif asli harus diunggah sebagai klip.</p></div></details>
 <div class="grid">
 <section class="panel library">
 <div class="head"><h2>Scene &amp; Aset</h2><button class="small" id="addScene" title="Tambah scene"><svg class="ico"><use href="#i-plus"/></svg> Scene</button></div>
@@ -39,9 +40,9 @@
 <div class="row spread"><h3>Media lokal</h3><span class="chip" id="assetCount">0 aset</span></div>
 <button class="upload" id="addImages"><svg class="ico"><use href="#i-image"/></svg> Unggah gambar</button>
 <button class="upload" id="replaceImage"><svg class="ico"><use href="#i-image"/></svg> Ganti gambar scene</button>
-<button class="upload" id="addVideo">Unggah klip video ke scene</button><input id="videoFile" type="file" accept="video/*" class="hide"><button class="upload" id="addAudio"><svg class="ico"><use href="#i-audio"/></svg> Audio / voice-over</button>
+<button class="upload" id="addVideo">Unggah klip video (tanpa suara asli)</button><input id="videoFile" type="file" accept="video/*" class="hide"><button class="upload" id="addAudio"><svg class="ico"><use href="#i-audio"/></svg> Audio / voice-over</button>
 <div id="audioInfo" class="smalltext muted">Belum ada audio</div><div class="row"><button id="muteAudio" class="small hide flex">Bisukan</button><button id="removeAudio" class="small danger hide flex">Hapus audio</button></div>
-<p class="tiny muted">Gambar dan audio diproses di perangkat, tidak dikirim ke server.</p>
+<p class="tiny muted">Gambar dan audio diproses di perangkat, tidak dikirim ke server. Bisa juga dengan menyeret gambar ke halaman.</p>
 </div>
 </section>
 <div class="center">
@@ -73,7 +74,7 @@
 <div class="field"><label for="transition">Transisi</label><select id="transition"><option value="fade">Fade</option><option value="cut">Cut</option></select></div>
 <div class="field"><label for="fit">Penyesuaian gambar</label><select id="fit"><option value="cover">Isi layar</option><option value="contain">Tampilkan utuh</option></select></div>
 <div class="field wide"><label for="caption">Teks / subtitle</label><textarea id="caption" maxlength="350" placeholder="Teks yang muncul dalam video…"></textarea><p class="tiny muted" style="margin-top:6px">Teks otomatis dirender ke video.</p></div>
-<div class="field wide"><label>Narasi scene</label><textarea id="sceneNarration"></textarea><label>Prompt visual</label><textarea id="sceneVisual"></textarea></div><div class="field wide"><label for="captionStyle">Gaya teks</label><select id="captionStyle"><option value="subtitle">Subtitle bawah</option><option value="headline">Headline</option><option value="none">Sembunyikan teks</option></select></div>
+<div class="field wide"><label for="sceneNarration">Narasi (untuk suara)</label><textarea id="sceneNarration" placeholder="Opsional. Kalimat yang akan dibacakan suara AI…"></textarea><p class="tiny muted hint">Tidak tampil sebagai teks di video. Dipakai tombol "Generate narasi audio" di panel AI.</p><label for="sceneVisual" style="margin-top:12px">Catatan ide gambar</label><textarea id="sceneVisual" placeholder="Opsional. Mis. foto produk di meja kayu…"></textarea><p class="tiny muted hint">Hanya catatan untuk Anda. Tidak membuat gambar otomatis.</p></div><div class="field wide"><label for="captionStyle">Gaya teks</label><select id="captionStyle"><option value="subtitle">Subtitle bawah</option><option value="headline">Headline</option><option value="none">Sembunyikan teks</option></select></div>
 <div class="field wide row"><button class="icon" id="moveUp" title="Pindah sebelum" aria-label="Pindah sebelum"><svg class="ico"><use href="#i-up"/></svg></button><button class="icon" id="moveDown" title="Pindah sesudah" aria-label="Pindah sesudah"><svg class="ico"><use href="#i-down"/></svg></button><button class="icon" id="duplicate" title="Duplikat" aria-label="Duplikat"><svg class="ico"><use href="#i-copy"/></svg></button><button class="small danger flex" id="deleteScene" title="Hapus scene" aria-label="Hapus scene"><svg class="ico"><use href="#i-trash"/></svg> Hapus scene</button></div>
 <div class="sep"></div>
 <div class="field wide"><div class="pair"><div><label for="targetSceneCount">Jumlah scene</label><input id="targetSceneCount" type="number" min="1" max="300" value="6"></div><div><label for="totalPerScene">Total durasi / scene (dtk)</label><input id="totalPerScene" type="number" min="1" max="600" step="0.5" value="10"></div></div><button class="small primary" id="applySceneLayout" style="width:100%;margin-top:8px">Terapkan jumlah &amp; durasi scene</button><p class="tiny muted" style="margin-top:7px">Mengatur jumlah scene sekaligus membagi total durasi per scene secara merata.</p></div><div class="field wide"><label for="targetDuration">Target durasi proyek</label><select id="targetDuration"><option value="">Pilih durasi</option><option value="15">15 detik</option><option value="30">30 detik</option><option value="60">1 menit</option><option value="360">6 menit</option><option value="480">8 menit</option><option value="600">10 menit</option></select><button class="small" id="applyDuration" style="width:100%;margin-top:8px">Sesuaikan durasi scene</button><p class="tiny muted" style="margin-top:7px">Pembagian durasi merata, tidak menambah adegan baru.</p></div>
@@ -81,18 +82,46 @@
 <button class="small wide" id="directorPrompt">Salin prompt AI Director</button>
 </div></section>
 </div>
-<div class="footer"><span>Rendering lokal real-time · API opsional · Biarkan tab aktif selama ekspor.</span><div class="row"><button class="small ghost" id="importMobile">Import JSON</button><button class="small ghost" id="downloadSelf">Unduh HTML</button><button class="small ghost" id="help">Panduan</button></div></div>
+<div class="footer"><span>Semua diproses di perangkat Anda · AI opsional · Saat render, biarkan tab terbuka.</span><div class="row"><button class="small ghost" id="importMobile">Import JSON</button><button class="small ghost" id="downloadSelf">Unduh HTML</button><button class="small ghost" id="showQuick">Langkah cepat</button><button class="small ghost" id="help">Panduan</button></div></div>
 </main>
 <input type="file" id="imageInput" accept="image/*" multiple class="hide"><input type="file" id="replaceInput" accept="image/*" class="hide"><input type="file" id="audioInput" accept="audio/*" class="hide"><input type="file" id="jsonInput" accept="application/json,.json" class="hide">
 <div class="modal hide" id="queueModal" role="dialog" aria-modal="true" aria-labelledby="queueTitle"><div class="dialog stack"><div class="row spread"><h2 id="queueTitle">Antrean rendering</h2><button class="icon" id="closeQueue" aria-label="Tutup"><svg class="ico"><use href="#i-close"/></svg></button></div><p class="smalltext muted">Simpan snapshot proyek dan render secara berurutan. Antrean berlaku pada sesi tab ini. Unduh hasil sebelumnya sebelum menjalankan render baru.</p><div id="queueList" class="stack"></div><div class="row"><button id="clearQueue" class="small danger">Kosongkan antrean</button><button id="startQueue" class="primary flex">Mulai batch render</button></div></div></div>
-<div class="modal hide" id="renderModal" role="dialog" aria-modal="true" aria-labelledby="renderTitle"><div class="dialog stack"><h2 id="renderTitle">Rendering video</h2><div class="row spread"><span class="smalltext muted" id="renderLabel"></span><strong class="mono" id="renderPercent">0%</strong></div><div class="progress"><div id="renderProgress"></div></div><div class="row spread tiny muted"><span id="renderElapsed">00:00</span><span id="renderTotal">01:00</span></div><div class="message warn">Tab harus tetap aktif dan layar menyala. Jangan mengunci layar atau minimalkan browser. Rendering real-time membutuhkan waktu kurang lebih sepanjang durasi video. Durasi akhir dapat berbeda sedikit karena encoder browser.</div><div id="renderMessages" class="results"></div><div class="row"><button id="cancelRender" class="danger flex">Batalkan</button><button id="doneRender" class="primary hide flex">Selesai</button></div></div></div>
-<div class="modal hide" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="dialog stack"><div class="row spread"><h2 id="helpTitle">Panduan singkat</h2><button class="icon" id="closeHelp" aria-label="Tutup"><svg class="ico"><use href="#i-close"/></svg></button></div><p>1. Pilih Cerita atau Iklan. Mulai dari contoh bawaan atau unggah gambar, lalu susun scene.</p><p>2. Atur durasi, gerakan kamera, efek, dan teks. Tambahkan satu audio narasi atau musik yang sudah kamu siapkan.</p><p>3. Putar preview. Pilih resolusi dan format ekspor, lalu klik Render video. Simpan hasil dengan tombol unduh.</p><p>4. Jika MP4 tidak didukung browser, gunakan WebM. Untuk pengujian perangkat mulai dari 480p/720p, 24 FPS, 15–60 detik.</p><div class="message">Prototipe ini memakai motion graphics dan gambar bergerak. Tidak menghasilkan footage AI realistis, voice-over AI, atau gambar AI baru secara otomatis. Gunakan prompt AI Director untuk membuat storyboard terstruktur di Gemini lalu import JSON.</div></div></div>
+<div class="modal hide" id="renderModal" role="dialog" aria-modal="true" aria-labelledby="renderTitle"><div class="dialog stack"><h2 id="renderTitle">Rendering video</h2><div class="row spread"><span class="smalltext muted" id="renderLabel"></span><strong class="mono" id="renderPercent">0%</strong></div><div class="progress"><div id="renderProgress"></div></div><div class="row spread tiny muted"><span id="renderElapsed">00:00</span><span id="renderTotal">01:00</span></div><div class="message warn">Render berjalan real-time: video 1 menit butuh sekitar 1 menit. Boleh berpindah tab, tetapi untuk hasil paling mulus biarkan tab ini terbuka dan jangan kunci layar. Durasi akhir bisa sedikit berbeda.</div><div id="bgNote" class="message warn hide">Tab ini sempat berada di latar belakang. Jika hasil terlihat patah-patah, ulangi render dengan tab tetap terbuka.</div><div id="renderMessages" class="results"></div><div class="row"><button id="cancelRender" class="danger flex">Batalkan</button><button id="doneRender" class="primary hide flex">Selesai</button></div></div></div>
+<div class="modal hide" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="dialog stack"><div class="row spread"><h2 id="helpTitle">Panduan &amp; tanya jawab</h2><button class="icon" id="closeHelp" aria-label="Tutup"><svg class="ico"><use href="#i-close"/></svg></button></div><p>1. Pilih <b>Cerita</b> atau <b>Iklan</b>, lalu unggah gambar Anda (satu gambar = satu scene).</p><p>2. Klik scene, atur durasi dan isi teks. Tambahkan audio jika mau.</p><p>3. Putar pratinjau, lalu klik <b>Render video</b> dan <b>Unduh</b> hasilnya.</p><div class="faq"><b>Disimpan di mana proyek saya?</b><p class="smalltext muted">Otomatis di browser dan perangkat ini saja. Untuk pindah perangkat atau berjaga-jaga, klik <b>Cadangkan</b>, lalu <b>Import</b> di tempat lain.</p></div><div class="faq"><b>Apa itu API key? Wajibkah?</b><p class="smalltext muted">Tidak wajib. Itu kunci untuk memakai Gemini (AI Google) agar rencana scene dan suara narasi dibuat otomatis. Petunjuk ada di panel "AI Director &amp; Voice Studio".</p></div><div class="faq"><b>Apa arti "Isi layar" dan "Tampilkan utuh"?</b><p class="smalltext muted">"Isi layar" memenuhi seluruh layar (tepi gambar bisa terpotong). "Tampilkan utuh" memperlihatkan seluruh gambar (bisa ada bar gelap di sisi).</p></div><div class="faq"><b>Kenapa klip video saya tanpa suara?</b><p class="smalltext muted">Klip hanya dipakai gambarnya. Suara asli klip tidak ikut. Tambahkan narasi atau musik lewat Audio / voice-over.</p></div><div class="faq"><b>Render lama sekali?</b><p class="smalltext muted">Render berjalan real-time, jadi sepanjang durasi video. Untuk uji coba, mulai dari 480p atau 720p dengan 15–60 detik. Jika MP4 tidak didukung browser, pakai WebM.</p></div><div class="message">Aplikasi ini memakai gambar dan klip milik Anda, dengan gerakan kamera dan efek. Ia tidak membuat gambar atau video AI baru. Jalan pintas: tekan <b>Spasi</b> untuk memutar atau menjeda pratinjau.</div></div></div>
 <div id="toast" class="toast hide" role="status"></div>
 <audio id="previewAudio" preload="metadata"></audio>
 <script>
 "use strict";
 
+/* Salinan HTML asli (sebelum UI dirender) untuk fitur "unduh file ini" */
+const ORIGINAL_HTML = "<!doctype html>\n" + document.documentElement.outerHTML;
+
 const $ = id => document.getElementById(id);
+
+/* Konfirmasi non-blocking berbasis <dialog> (focus trap & Escape bawaan browser) */
+function askConfirm(message, okText = "Lanjutkan", cancelText = "Batal") {
+  return new Promise(resolve => {
+    const d = document.createElement("dialog");
+    d.className = "confirm";
+    const form = document.createElement("form");
+    form.method = "dialog";
+    const p = document.createElement("p");
+    p.className = "smalltext";
+    p.textContent = message;
+    p.style.whiteSpace = "pre-line";
+    const row = document.createElement("div");
+    row.className = "row";
+    const no = document.createElement("button");
+    no.value = "cancel"; no.textContent = cancelText;
+    const ok = document.createElement("button");
+    ok.value = "ok"; ok.className = "primary"; ok.textContent = okText;
+    row.append(no, ok); form.append(p, row); d.append(form);
+    d.addEventListener("close", () => { const v = d.returnValue === "ok"; d.remove(); resolve(v); });
+    document.body.append(d);
+    d.showModal();
+    ok.focus();
+  });
+}
 
 const Config = {
   MAX_SCENES: 300,
@@ -133,6 +162,9 @@ const MathUtils = {
     return p.scenes.slice(0, index).reduce((acc, s) => acc + s.duration, 0);
   },
   seekScene(p, t) {
+    if (!p.scenes.length) {
+      return { s: { id: "_", duration: 1, motion: "static", effect: "none", transition: "cut", fit: "cover", captionStyle: "none", art: "mountain", caption: "" }, i: 0, local: 0, start: 0 };
+    }
     let start = 0;
     for (let i = 0; i < p.scenes.length; i++) {
       const s = p.scenes[i];
@@ -141,8 +173,6 @@ const MathUtils = {
       }
       start += s.duration;
     }
-    const last = p.scenes[p.scenes.length - 1];
-    return { s: last, i: p.scenes.length - 1, local: 0, start: 0 };
   }
 };
 
@@ -176,7 +206,7 @@ const MediaCache = {
   },
   async preloadProject(p) {
     const entries = await Promise.all(
-      p.scenes.filter(s => s.image).map(async s => [s.id, await this.loadImage(s.image)])
+      p.scenes.filter(s => s.image).map(async s => [s.id, await this.loadImage(mediaUrl(s.image))])
     );
     const map = new Map(entries);
     for (const s of p.scenes.filter(sc => sc.video)) {
@@ -187,7 +217,7 @@ const MediaCache = {
       await new Promise((resolve, reject) => {
         v.onloadeddata = resolve;
         v.onerror = () => reject(new Error("Klip video tidak dapat dibaca."));
-        v.src = s.video;
+        v.src = mediaUrl(s.video);
       });
       map.set(`${s.id}:video`, v);
     }
@@ -202,15 +232,127 @@ const MediaCache = {
   }
 };
 
+function mediaUrl(v) { return MediaStore.isKey(v) ? MediaStore.url(v) : (v || ""); }
+
+/* Media disimpan sebagai Blob (IndexedDB), proyek hanya menyimpan kunci "m:xxxx" */
+const MediaStore = {
+  KEY_RE: /^m:[a-z0-9]+$/,
+  blobs: new Map(), urls: new Map(), born: new Map(), dbp: null,
+  isKey(v) { return typeof v === "string" && this.KEY_RE.test(v); },
+  db() {
+    if (!this.dbp) {
+      this.dbp = new Promise((ok, no) => {
+        const r = indexedDB.open("SGEVideoEngine", 2);
+        r.onupgradeneeded = () => {
+          const d = r.result;
+          for (const n of ["studio", "media"]) if (!d.objectStoreNames.contains(n)) d.createObjectStore(n);
+        };
+        r.onsuccess = () => {
+          const d = r.result;
+          d.onversionchange = () => { d.close(); this.dbp = null; };
+          ok(d);
+        };
+        r.onerror = () => { this.dbp = null; no(r.error); };
+      });
+    }
+    return this.dbp;
+  },
+  async tx(store, mode, fn) {
+    const d = await this.db();
+    return new Promise((ok, no) => {
+      const t = d.transaction(store, mode);
+      let out;
+      try { out = fn(t.objectStore(store)); } catch (e) { no(e); return; }
+      t.oncomplete = () => ok(out instanceof IDBRequest ? out.result : out);
+      t.onerror = () => no(t.error);
+      t.onabort = () => no(t.error || new Error("Transaksi dibatalkan."));
+    });
+  },
+  async put(blob) {
+    const key = "m:" + MathUtils.uid().replace(/[^a-z0-9]/g, "");
+    this.blobs.set(key, blob);
+    this.born.set(key, Date.now());
+    try { await this.tx("media", "readwrite", st => st.put(blob, key)); }
+    catch { toast("Penyimpanan lokal gagal (penuh/tidak tersedia). Ekspor JSON agar proyek aman."); }
+    return key;
+  },
+  blob(key) { return this.blobs.get(key) || null; },
+  url(key) {
+    let u = this.urls.get(key);
+    if (u) return u;
+    const b = this.blobs.get(key);
+    if (!b) return "";
+    u = URL.createObjectURL(b);
+    this.urls.set(key, u);
+    return u;
+  },
+  keysOf(p, set = new Set()) {
+    for (const sc of p?.scenes || []) for (const f of ["image", "video"]) if (this.isKey(sc[f])) set.add(sc[f]);
+    if (this.isKey(p?.audio?.key)) set.add(p.audio.key);
+    return set;
+  },
+  /* Muat Blob dari IndexedDB; media yang hilang dilepas dari proyek. Mengembalikan jumlah yang hilang. */
+  async hydrate(p) {
+    let lost = 0;
+    const load = async key => {
+      if (this.blobs.has(key)) return true;
+      try {
+        const b = await this.tx("media", "readonly", st => st.get(key));
+        if (b) { this.blobs.set(key, b); return true; }
+      } catch {}
+      return false;
+    };
+    for (const sc of p.scenes) {
+      for (const f of ["image", "video"]) if (this.isKey(sc[f]) && !(await load(sc[f]))) { sc[f] = null; lost++; }
+    }
+    if (p.audio && !(await load(p.audio.key))) { p.audio = null; lost++; }
+    return lost;
+  },
+  /* Ubah data URL (import / proyek versi lama) menjadi Blob + kunci */
+  async internalize(p) {
+    const conv = async v => {
+      if (typeof v === "string" && v.startsWith("data:")) return this.put(await (await fetch(v)).blob());
+      return v;
+    };
+    for (const sc of p.scenes) { sc.image = await conv(sc.image); sc.video = await conv(sc.video); }
+    if (p.audio && p.audio.data) { p.audio.key = await conv(p.audio.data); delete p.audio.data; }
+    return p;
+  },
+  async exportProject(p) {
+    const q = JSON.parse(JSON.stringify(p));
+    const toData = async k => { const b = this.blob(k); return b ? MediaCache.fileToDataURL(b) : null; };
+    for (const sc of q.scenes) for (const f of ["image", "video"]) if (this.isKey(sc[f])) sc[f] = await toData(sc[f]);
+    if (q.audio && q.audio.key) q.audio = { name: q.audio.name, duration: q.audio.duration, data: await toData(q.audio.key) };
+    return q;
+  },
+  /* Hapus media yang tidak dipakai proyek aktif, antrean, atau render berjalan */
+  async gc() {
+    const keep = this.keysOf(project);
+    for (const q of queue) this.keysOf(q, keep);
+    for (const j of renderJobs) this.keysOf(j, keep);
+    let all;
+    try { all = await this.tx("media", "readonly", st => st.getAllKeys()); } catch { all = []; }
+    all = [...new Set([...all, ...this.blobs.keys()])];
+    const now = Date.now();
+    const drop = all.filter(k => !keep.has(k) && now - (this.born.get(k) || 0) > 60000);
+    if (!drop.length) return;
+    try { await this.tx("media", "readwrite", st => { for (const k of drop) st.delete(k); }); } catch {}
+    for (const k of drop) {
+      const u = this.urls.get(k);
+      if (u) { URL.revokeObjectURL(u); MediaCache.images.delete(u); this.urls.delete(k); }
+      this.blobs.delete(k); this.born.delete(k); MediaCache.thumbs.delete(k);
+    }
+  }
+};
+
 const AudioEngine = {
   createContext() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) throw new Error("AudioContext tidak tersedia.");
     return new AudioCtx();
   },
-  async decodeDataUrl(dataUrl) {
-    const res = await fetch(dataUrl);
-    const arr = await res.arrayBuffer();
+  async decodeBlob(blob) {
+    const arr = await blob.arrayBuffer();
     const ac = this.createContext();
     try {
       return await ac.decodeAudioData(arr);
@@ -219,10 +361,11 @@ const AudioEngine = {
     }
   },
   async attachToStream(audioSpec, volumePct, stream, signalCheck) {
-    if (!audioSpec?.data) return null;
+    const blob = MediaStore.blob(audioSpec?.key);
+    if (!blob) return null;
     const ac = this.createContext();
     await ac.resume();
-    const buffer = await this.decodeDataUrl(audioSpec.data);
+    const buffer = await this.decodeBlob(blob);
     if (signalCheck()) {
       await ac.close().catch(() => {});
       throw new Error("Dibatalkan.");
@@ -235,7 +378,7 @@ const AudioEngine = {
     source.connect(gain);
     gain.connect(dest);
     for (const track of dest.stream.getAudioTracks()) stream.addTrack(track);
-    return { ac, source, startAtAudioTime: ac.currentTime };
+    return { ac, source };
   },
   encodeWav(buffer) {
     const len = buffer.length;
@@ -463,6 +606,33 @@ const CanvasRenderer = {
   }
 };
 
+/* Pengatur waktu render: Web Worker agar tidak ikut di-throttle saat tab di latar belakang */
+const Ticker = {
+  worker: null, url: "", fallback: 0, cb: null,
+  start(cb, fps) {
+    this.stop();
+    this.cb = cb;
+    const ms = Math.max(8, Math.floor(1000 / Math.max(1, fps) / 2));
+    const useFallback = () => {
+      if (this.worker) { try { this.worker.terminate(); } catch {} this.worker = null; }
+      if (this.cb && !this.fallback) this.fallback = setInterval(() => this.cb && this.cb(performance.now()), ms);
+    };
+    try {
+      this.url = URL.createObjectURL(new Blob(["let t=0;onmessage=e=>{clearInterval(t);if(e.data>0)t=setInterval(()=>postMessage(0),e.data)}"], { type: "text/javascript" }));
+      this.worker = new Worker(this.url);
+      this.worker.onmessage = () => this.cb && this.cb(performance.now());
+      this.worker.onerror = useFallback;
+      this.worker.postMessage(ms);
+    } catch { useFallback(); }
+  },
+  stop() {
+    this.cb = null;
+    if (this.worker) { try { this.worker.postMessage(0); this.worker.terminate(); } catch {} this.worker = null; }
+    if (this.url) { URL.revokeObjectURL(this.url); this.url = ""; }
+    clearInterval(this.fallback); this.fallback = 0;
+  }
+};
+
 const VideoRecorder = {
   supported(types) {
     if (!window.MediaRecorder) return [];
@@ -481,7 +651,6 @@ const VideoRecorder = {
     if (!previewCanvas.captureStream || !window.MediaRecorder) {
       throw new Error("Canvas recording tidak didukung browser ini.");
     }
-    if (document.hidden) throw new Error("Buka tab ini sebelum memulai rendering.");
 
     const duration = Math.max(0.01, MathUtils.totalDuration(p));
     const mediaMap = await MediaCache.preloadProject(p);
@@ -524,11 +693,11 @@ const VideoRecorder = {
         rec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
         rec.onerror = e => {
           completed = true;
-          cancelAnimationFrame(animation);
+          Ticker.stop();
           reject(new Error(e.error?.message || "Encoding gagal."));
         };
         rec.onstop = () => {
-          cancelAnimationFrame(animation);
+          Ticker.stop();
           if (hooks.isCancelled()) { reject(new Error("Rendering dibatalkan.")); return; }
           if (!chunks.length) { reject(new Error("Tidak ada data video yang direkam.")); return; }
           if (!completed) { reject(new Error("Rekaman berhenti sebelum selesai.")); return; }
@@ -536,7 +705,7 @@ const VideoRecorder = {
         };
 
         hooks.setAbort(() => {
-          cancelAnimationFrame(animation);
+          Ticker.stop();
           if (rec.state !== "inactive") rec.stop();
           else reject(new Error("Rendering dibatalkan."));
         });
@@ -555,7 +724,8 @@ const VideoRecorder = {
 
         let prevIdx = -1;
         const tick = now => {
-          if (hooks.isCancelled() || document.hidden) {
+          if (completed) return;
+          if (hooks.isCancelled()) {
             hooks.cancel();
             return;
           }
@@ -584,15 +754,15 @@ const VideoRecorder = {
           hooks.onProgress(elapsed, duration);
           if (elapsed >= duration) {
             completed = true;
-            rec.stop();
-            return;
+            Ticker.stop();
+            CanvasRenderer.frame(g, w, h, p, Math.max(0, duration - 0.001), mediaMap);
+            setTimeout(() => { if (rec.state !== "inactive") rec.stop(); }, Math.ceil(1000 / p.fps) + 40);
           }
-          animation = requestAnimationFrame(tick);
         };
-        animation = requestAnimationFrame(tick);
+        Ticker.start(tick, p.fps);
       });
 
-      const visibility = () => { if (document.hidden && !completed) hooks.cancel(); };
+      const visibility = () => { if (document.hidden && !completed) { toast("Tab di latar belakang: render tetap berjalan. Jika hasil patah-patah, kembali ke tab ini."); $("bgNote").classList.remove("hide"); } };
       document.addEventListener("visibilitychange", visibility);
       try {
         const blob = await result;
@@ -620,6 +790,7 @@ const C = $("preview"), cx = C.getContext("2d", { alpha: false });
 let project, selected = 0, current = 0, playing = false, raf = 0, startAt = 0, seekAt = 0;
 let busy = false, cancelled = false, activeAbort = null, queue = [], renderLinks = [], saveTimer = 0, toastTimer = 0;
 let previewImages = new Map(), previewVersion = 0;
+let renderJobs = [], wakeLock = null;
 let aiAbort = null, voiceBuffer = null, musicBuffer = null, audioMuted = false, scrubbing = false;
 
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -656,7 +827,8 @@ function preset(mode) {
   return { version: 1, title: mode === "ad" ? "Eau de Lumière — contoh iklan" : "Perjalanan menuju cahaya", mode, ratio: mode === "ad" ? "9:16" : "16:9", quality: 720, fps: 24, format: "auto", volume: 80, audio: null, scenes: data };
 }
 
-function cleanProject(p) {
+function cleanProject(p, opts = {}) {
+  const okMedia = (v, kind) => typeof v === "string" && (v.startsWith(`data:${kind}/`) || (opts.trustKeys && MediaStore.isKey(v))) ? v : null;
   if (Array.isArray(p)) p = { scenes: p };
   if (p && !Array.isArray(p.scenes)) {
     const raw = p.result?.scenes || p.storyboard?.scenes || p.storyboard || p.shots || p.video_scenes || p.timeline;
@@ -692,18 +864,20 @@ function cleanProject(p) {
     duration: MathUtils.clamp(s.duration ?? s.sec, 1, 600, 10),
     narration: String(s.narration || s.content?.narration || s.voiceOver || ""),
     visualPrompt: String(s.visualPrompt || s.content?.image || ""),
-    video: typeof s.video === "string" && /^data:video\//.test(s.video) ? s.video : null,
+    video: okMedia(s.video, "video"),
     motion: MathUtils.enumOf(s.motion || s.camera, Config.MOTIONS, "zoom"),
     effect: MathUtils.enumOf(s.effect, Config.EFFECTS, "none"),
     transition: MathUtils.enumOf(s.transition, ["fade", "cut"], "fade"),
     fit: MathUtils.enumOf(s.fit, ["cover", "contain"], "cover"),
     captionStyle: MathUtils.enumOf(s.captionStyle, ["subtitle", "headline", "none"], "subtitle"),
     art: MathUtils.enumOf(s.art, ["ad", "mountain", "forest", "lake", "storm", "sunrise"], q.mode === "ad" ? "ad" : "mountain"),
-    image: typeof s.image === "string" && /^data:image\//.test(s.image) ? s.image : null
+    image: okMedia(s.image, "image")
   }));
   if (total(q) > Config.MAX_DURATION) throw new Error("Durasi proyek maksimum 30 menit.");
-  if (p.audio && typeof p.audio.data === "string" && /^data:audio\//.test(p.audio.data)) {
-    q.audio = { data: p.audio.data, name: String(p.audio.name || "Audio"), duration: MathUtils.clamp(p.audio.duration, 0, 100000, 0) };
+  if (p.audio) {
+    const meta = { name: String(p.audio.name || "Audio"), duration: MathUtils.clamp(p.audio.duration, 0, 100000, 0) };
+    if (typeof p.audio.data === "string" && p.audio.data.startsWith("data:audio/")) q.audio = { data: p.audio.data, ...meta };
+    else if (opts.trustKeys && MediaStore.isKey(p.audio.key)) q.audio = { key: p.audio.key, ...meta };
   }
   return q;
 }
@@ -723,7 +897,19 @@ async function refreshImages() {
 }
 
 function makeThumb(s) {
-  if (s.image) return s.image;
+  if (s.image) {
+    if (MediaCache.thumbs.has(s.image)) return MediaCache.thumbs.get(s.image);
+    const im = previewImages.get(s.id);
+    if (!im || !im.width) return mediaUrl(s.image);
+    const tc = document.createElement("canvas");
+    tc.width = 200; tc.height = 112;
+    const tq = tc.getContext("2d");
+    tq.fillStyle = "#0c1318"; tq.fillRect(0, 0, 200, 112);
+    CanvasRenderer.drawFittedMedia(tq, im, im.width, im.height, 200, 112, "cover");
+    const data = tc.toDataURL("image/jpeg", .7);
+    MediaCache.thumbs.set(s.image, data);
+    return data;
+  }
   const key = `${project.mode}:${s.art}`;
   if (MediaCache.thumbs.has(key)) return MediaCache.thumbs.get(key);
   const c = document.createElement("canvas");
@@ -754,7 +940,7 @@ function drawPreview() {
 function setAudio() {
   const a = $("previewAudio");
   a.pause(); a.removeAttribute("src");
-  if (project.audio) { a.src = project.audio.data; a.muted = audioMuted; a.volume = project.volume / 100; }
+  if (project.audio) { a.src = mediaUrl(project.audio.key); a.muted = audioMuted; a.volume = project.volume / 100; }
 }
 
 
@@ -916,9 +1102,9 @@ function renderUI() {
 
 function selectScene(i) { stopPlayback(); selected = i; current = startOf(i) + Math.min(.8, project.scenes[i].duration * .25); syncPreviewVideos(current, false); renderUI(); }
 function changed(resetTime = false) { stopPlayback(); if (resetTime) current = startOf(selected) + Math.min(.8, project.scenes[selected].duration * .25); renderUI(); dirty(); }
-function switchMode(mode) {
+async function switchMode(mode) {
   if (project.mode === mode) return;
-  if (!confirm(`Ganti ke template ${mode === "story" ? "cerita" : "iklan"}? Simpan JSON proyek ini dahulu jika ingin menggunakannya kembali.`)) return;
+  if (!await askConfirm(`Ganti ke contoh ${mode === "story" ? "cerita" : "iklan"}? Proyek yang sedang dibuka akan diganti. Klik "Cadangkan" dulu jika ingin menyimpannya.`, "Ganti proyek")) return;
   stopPlayback(); project = preset(mode); selected = 0; current = .8; setAudio(); refreshImages(); dirty();
 }
 function editField(el, prop, cast = v => v) {
@@ -971,7 +1157,7 @@ function addResult(blob, p, type) {
 
 async function runRender(jobs, fromQueue = false) {
   if (busy) return;
-  stopPlayback(); busy = true; cancelled = false; checkCodec();
+  stopPlayback(); busy = true; cancelled = false; renderJobs = jobs; holdAwake(); $("bgNote").classList.add("hide"); checkCodec();
   $("queueModal").classList.add("hide"); $("renderModal").classList.remove("hide");
   $("doneRender").classList.add("hide"); $("cancelRender").classList.remove("hide"); $("cancelRender").disabled = false;
   $("renderMessages").replaceChildren(); $("exportResult").replaceChildren();
@@ -1007,7 +1193,7 @@ async function runRender(jobs, fromQueue = false) {
       }
     }
   } finally {
-    busy = false;
+    busy = false; renderJobs = []; releaseAwake();
     $("renderTitle").textContent = cancelled ? "Rendering dihentikan" : "Proses selesai";
     $("cancelRender").classList.add("hide"); $("doneRender").classList.remove("hide");
     checkCodec(); renderQueue();
@@ -1029,59 +1215,77 @@ function renderQueue() {
   $("clearQueue").disabled = !queue.length;
 }
 
-function openDB() {
-  return new Promise((ok, no) => {
-    const r = indexedDB.open("SGEVideoEngine", 1);
-    r.onupgradeneeded = () => r.result.createObjectStore("studio");
-    r.onsuccess = () => ok(r.result); r.onerror = no;
-  });
-}
 async function saveLocal() {
   try {
-    const d = await openDB();
-    await new Promise((ok, no) => {
-      const tx = d.transaction("studio", "readwrite");
-      tx.objectStore("studio").put(project, "active");
-      tx.oncomplete = ok; tx.onerror = no; tx.onabort = no;
-    });
-    d.close(); $("saved").textContent = "Tersimpan lokal";
-  } catch { $("saved").textContent = "Simpan JSON manual"; }
+    await MediaStore.tx("studio", "readwrite", st => st.put(project, "active"));
+    $("saved").textContent = "Tersimpan otomatis";
+    MediaStore.gc().catch(() => {});
+  } catch { $("saved").textContent = "Gagal simpan otomatis — klik Cadangkan"; }
 }
 async function restore() {
   try {
-    const d = await openDB();
-    const v = await new Promise((ok, no) => {
-      const r = d.transaction("studio").objectStore("studio").get("active");
-      r.onsuccess = () => ok(r.result); r.onerror = no;
-    });
-    d.close(); return v ? cleanProject(v) : null;
+    const v = await MediaStore.tx("studio", "readonly", st => st.get("active"));
+    if (!v) return null;
+    const p = cleanProject(v, { trustKeys: true });
+    await MediaStore.internalize(p);
+    const lost = await MediaStore.hydrate(p);
+    if (lost) toast(`${lost} berkas media tidak ditemukan dan dilepas dari proyek.`);
+    return p;
   } catch { return null; }
 }
 
 async function fitImage(f) {
   if (f.size > 30 * 1024 * 1024) throw new Error("Ukuran gambar maksimum 30 MB.");
-  const url = await MediaCache.fileToDataURL(f), img = await MediaCache.loadImage(url);
-  if (Math.max(img.width, img.height) <= 1920 && f.size <= 2 * 1024 * 1024) return url;
-  const c = document.createElement("canvas"), r = Math.min(1, 1920 / Math.max(img.width, img.height));
-  c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
-  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-  MediaCache.images.delete(url);
-  return c.toDataURL(f.type === "image/png" ? "image/png" : "image/jpeg", .88);
+  const url = URL.createObjectURL(f);
+  try {
+    const img = await new Promise((ok, no) => {
+      const i = new Image();
+      i.onload = () => ok(i);
+      i.onerror = () => no(new Error("Gambar tidak dapat dibaca."));
+      i.src = url;
+    });
+    if (Math.max(img.width, img.height) <= 1920 && f.size <= 2 * 1024 * 1024) return f;
+    const c = document.createElement("canvas"), r = Math.min(1, 1920 / Math.max(img.width, img.height));
+    c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    const png = f.type === "image/png";
+    return await new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error("Gagal memperkecil gambar.")), png ? "image/png" : "image/jpeg", .88));
+  } finally { URL.revokeObjectURL(url); }
 }
 
 /* AI Services */
 const aiStatus = t => { $("aiStatus").textContent = t; };
-async function gemini(model, body, signal) {
+const sleep = (ms, signal) => new Promise((ok, no) => {
+  const t = setTimeout(ok, ms);
+  signal?.addEventListener("abort", () => { clearTimeout(t); no(new DOMException("Dibatalkan", "AbortError")); }, { once: true });
+});
+async function gemini(model, body, signal, tries = 4) {
   const key = $("aiKey").value.trim();
   if (!key) throw new Error("Masukkan API key Gemini atau gunakan import manual.");
   if (!/^[a-zA-Z0-9._-]+$/.test(model)) throw new Error("Nama model tidak valid");
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-    method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: JSON.stringify(body), signal
-  });
-  const j = await r.json();
-  if (!r.ok) throw new Error(j.error?.message || `API gagal: ${r.status}`);
-  return j.candidates?.[0]?.content?.parts || [];
+  for (let n = 0; ; n++) {
+    let r, j;
+    try {
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key }, body: JSON.stringify(body), signal
+      });
+      j = await r.json().catch(() => ({}));
+    } catch (e) {
+      if (e.name === "AbortError" || n >= tries - 1) throw e;
+      aiStatus("Koneksi gagal, mencoba lagi…");
+      await sleep(1500 * 2 ** n, signal);
+      continue;
+    }
+    if (r.ok) return j.candidates?.[0]?.content?.parts || [];
+    if (!(r.status === 429 || r.status >= 500) || n >= tries - 1) throw new Error(j.error?.message || `API gagal: ${r.status}`);
+    const wait = Math.min(30000, (Number(r.headers.get("retry-after")) || 0) * 1000 || 1500 * 2 ** n);
+    aiStatus(`Server sibuk (${r.status}), mencoba lagi dalam ${Math.ceil(wait / 1000)} dtk…`);
+    await sleep(wait, signal);
+  }
 }
+async function holdAwake() { try { wakeLock = await navigator.wakeLock?.request("screen"); } catch {} }
+function releaseAwake() { try { wakeLock?.release(); } catch {} wakeLock = null; }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && busy && !wakeLock) holdAwake(); });
 async function aiJob(fn) {
   if (aiAbort || busy) return;
   aiAbort = new AbortController();
@@ -1098,7 +1302,7 @@ async function applyMix() {
     src.connect(gain); gain.connect(ctx.destination); src.start(0);
   }
   const mixed = await ctx.startRendering();
-  project.audio = { name: "SGE audio mix.wav", data: await MediaCache.fileToDataURL(AudioEngine.encodeWav(mixed)), duration: mixed.duration };
+  project.audio = { name: "SGE audio mix.wav", key: await MediaStore.put(AudioEngine.encodeWav(mixed)), duration: mixed.duration };
   project.volume = 100; setAudio(); changed(); aiStatus("Audio mix siap untuk preview dan render.");
 }
 
@@ -1180,7 +1384,7 @@ $("imageInput").onchange = async e => {
     for (const f of files) {
       if (project.scenes.length >= Config.MAX_SCENES) break;
       const s = scene(f.name.replace(/\.[^.]+$/, ""), "", project.mode === "ad" ? "ad" : "mountain", 5);
-      s.image = await fitImage(f);
+      s.image = await MediaStore.put(await fitImage(f));
       if (addNew(s)) count++;
     }
     changed(true); await refreshImages(); toast(`${count} gambar ditambahkan.`);
@@ -1188,13 +1392,13 @@ $("imageInput").onchange = async e => {
 };
 $("replaceInput").onchange = async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
-  try { project.scenes[selected].image = await fitImage(f); changed(true); refreshImages(); } catch (err) { toast(err.message); }
+  try { project.scenes[selected].image = await MediaStore.put(await fitImage(f)); changed(true); refreshImages(); } catch (err) { toast(err.message); }
 };
 $("videoFile").onchange = async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   try {
-    if (f.size > 40 * 1024 * 1024) throw new Error("Klip maksimum 40 MB");
-    project.scenes[selected].video = await MediaCache.fileToDataURL(f);
+    if (f.size > 150 * 1024 * 1024) throw new Error("Klip maksimum 150 MB");
+    project.scenes[selected].video = await MediaStore.put(f);
     await refreshImages(); changed(); toast("Klip video ditambahkan (audio klip dibisukan).");
   } catch (err) { toast(err.message); }
 };
@@ -1202,23 +1406,30 @@ $("audioInput").onchange = async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   if (f.size > 70 * 1024 * 1024) { toast("Audio maksimum 70 MB."); return; }
   try {
-    const data = await MediaCache.fileToDataURL(f);
     const ac = AudioEngine.createContext();
     let buffer;
     try { buffer = await ac.decodeAudioData(await f.arrayBuffer()); } finally { await ac.close(); }
-    project.audio = { name: f.name, data, duration: buffer.duration };
+    project.audio = { name: f.name, key: await MediaStore.put(f), duration: buffer.duration };
     setAudio(); changed(); toast("Audio ditambahkan.");
   } catch { toast("Audio tidak didukung atau rusak."); }
 };
 $("removeAudio").onclick = () => { project.audio = null; setAudio(); changed(); };
 
-$("saveBtn").onclick = () => { downloadBlob(new Blob([JSON.stringify(project, null, 2)], { type: "application/json" }), `${filename(project)}.json`); toast("Proyek JSON siap diunduh."); };
+$("saveBtn").onclick = async () => {
+  try {
+    toast("Menyiapkan JSON…");
+    const data = await MediaStore.exportProject(project);
+    downloadBlob(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }), `${filename(project)}.json`);
+    toast("Cadangan proyek diunduh. Simpan file ini di tempat aman.");
+  } catch (err) { toast(`Ekspor gagal: ${err.message}`); }
+};
 $("importBtn").onclick = $("importMobile").onclick = () => $("jsonInput").click();
 $("jsonInput").onchange = async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   try {
     if (f.size > 250 * 1024 * 1024) throw new Error("JSON terlalu besar.");
     const p = cleanProject(JSON.parse((await f.text()).trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "")));
+    await MediaStore.internalize(p);
     await MediaCache.preloadProject(p);
     stopPlayback(); project = p; selected = 0; current = .8; setAudio(); renderUI(); await refreshImages(); dirty(); toast("Proyek diimpor.");
   } catch (err) { toast(`Import gagal: ${err.message}`); }
@@ -1231,14 +1442,32 @@ $("directorPrompt").onclick = async () => {
 };
 
 $("downloadSelf").onclick = () => {
-  const html = "<!doctype html>\n" + document.documentElement.outerHTML;
-  downloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), "SGE_AI_Video_Engine_V2.4.html");
+  const html = ORIGINAL_HTML;
+  downloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), "SGE_AI_Video_Engine_V2.5.html");
   toast("File HTML siap diunduh.");
 };
 
 $("help").onclick = () => $("helpModal").classList.remove("hide");
 $("closeHelp").onclick = () => $("helpModal").classList.add("hide");
-$("render").onclick = $("quickRender").onclick = () => runRender([clone(project)]);
+function preflight(p) {
+  const w = [], t = total(p);
+  const vids = p.scenes.map((sc, i) => sc.video ? i + 1 : 0).filter(Boolean);
+  if (p.scenes.every(sc => !sc.image && !sc.video)) w.push("• Semua scene masih memakai gambar contoh bawaan, bukan gambar Anda.");
+  if (vids.length) w.push(`• Klip video di scene ${vids.join(", ")} akan tanpa suara asli.`);
+  if (!p.audio) {
+    if (p.scenes.some(sc => (sc.narration || "").trim())) w.push('• Narasi sudah ditulis tetapi belum dijadikan suara (klik "Generate narasi audio"). Video akan hening.');
+    else w.push("• Belum ada audio, sehingga video akan hening.");
+  } else if (p.audio.duration && p.audio.duration < t - 1) w.push(`• Audio (${fmt(p.audio.duration)}) lebih pendek daripada video (${fmt(t)}). Sisanya hening.`);
+  else if (p.audio.duration && p.audio.duration > t + 1) w.push(`• Audio (${fmt(p.audio.duration)}) lebih panjang daripada video (${fmt(t)}). Bagian akhirnya terpotong.`);
+  if (t > 300) w.push(`• Video berdurasi ${fmt(t)}, jadi render akan memakan waktu sekitar itu juga.`);
+  return w;
+}
+$("render").onclick = $("quickRender").onclick = async () => {
+  if (busy) return;
+  const w = preflight(project);
+  if (w.length && !await askConfirm("Cek sebelum render:\n\n" + w.join("\n") + "\n\nTetap lanjut render?", "Tetap render", "Kembali")) return;
+  runRender([clone(project)]);
+};
 $("cancelRender").onclick = () => { cancelled = true; $("cancelRender").disabled = true; activeAbort?.(); };
 $("doneRender").onclick = () => $("renderModal").classList.add("hide");
 $("addQueue").onclick = () => { if (queue.length >= 5) { toast("Maksimum 5 proyek dalam antrean."); return; } queue.push(clone(project)); updateMeta(); renderQueue(); toast("Snapshot ditambahkan ke antrean."); };
@@ -1251,14 +1480,16 @@ $("aiCancel").onclick = () => aiAbort?.abort();
 $("aiGenerate").onclick = () => aiJob(async signal => {
   const prompt = $("aiPrompt").value.trim(); if (!prompt) throw new Error("Masukkan prompt.");
   const dur = MathUtils.clamp($("aiDuration").value, 5, 600, 60), clip = MathUtils.clamp($("aiClip").value, 2, 60, 10), count = Math.ceil(dur / clip);
-  if (!confirm("Ganti proyek aktif dengan production plan baru?")) return;
+  if (!await askConfirm("Ganti proyek aktif dengan production plan baru?", "Ganti")) return;
   aiStatus("Menyusun production plan...");
   const parts = await gemini($("aiModel").value.trim(), {
     contents: [{ parts: [{ text: `Buat JSON production plan dari ide berikut: ${prompt}. Mode ${project.mode}, rasio ${project.ratio}. Tepat ${count} scene. Setiap scene memiliki title, duration, narration, visualPrompt, caption, motion (zoom,out,left,right,float,static), effect (none,particles,sweep,mist,vignette), transition (fade,cut). Narasi bahasa sesuai prompt, sekitar 2 kata per detik. Visual prompt ulangi ciri karakter, pakaian, lokasi dan pencahayaan untuk kontinuitas. Root title, scenes. Jangan mengarang klaim produk.` }] }],
     generationConfig: { responseMimeType: "application/json" }
   }, signal);
   const rawText = parts.map(x => x.text || "").join("").trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
-  const raw = JSON.parse(rawText);
+  if (!rawText) throw new Error("Respons AI kosong (mungkin diblokir filter). Ubah prompt lalu coba lagi.");
+  let raw;
+  try { raw = JSON.parse(rawText); } catch { throw new Error("Respons AI bukan JSON valid. Coba ulang."); }
   if (!Array.isArray(raw.scenes) || raw.scenes.length !== count) throw new Error("Jumlah scene respons AI tidak sesuai; coba ulang atau ubah durasi clip.");
   raw.scenes.forEach((s, i) => { s.duration = i === count - 1 ? dur - clip * i : clip; });
   if (raw.scenes.at(-1).duration < 1) throw new Error("Durasi akhir kurang dari 1 detik");
@@ -1266,30 +1497,72 @@ $("aiGenerate").onclick = () => aiJob(async signal => {
   stopPlayback(); project = next; voiceBuffer = null; selected = 0; current = .8; setAudio(); await refreshImages(); dirty();
   aiStatus("Production plan siap. Unggah klip visual atau gambar, lalu generate narasi.");
 });
+const ttsCache = new Map();
+async function ttsClip(text, signal) {
+  const model = $("ttsModel").value.trim(), voice = $("ttsVoice").value, ck = `${model}|${voice}|${text}`;
+  if (ttsCache.has(ck)) return ttsCache.get(ck);
+  const parts = await gemini(model, {
+    contents: [{ parts: [{ text: "Bacakan secara natural: " + text }] }],
+    generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } }
+  }, signal);
+  const audio = parts.find(p => p.inlineData)?.inlineData;
+  if (!audio || (!audio.mimeType?.includes("pcm") && !audio.mimeType?.includes("L16"))) throw new Error("Format audio TTS tidak didukung: " + audio?.mimeType);
+  const bin = atob(audio.data), n = Math.floor(bin.length / 2), pcm = new Float32Array(n);
+  for (let k = 0; k < n; k++) {
+    let v = bin.charCodeAt(k * 2) | (bin.charCodeAt(k * 2 + 1) << 8);
+    if (v & 0x8000) v -= 0x10000;
+    pcm[k] = v / 32768;
+  }
+  const sr = Number(audio.mimeType.match(/rate=(\d+)/)?.[1] || 24000);
+  const clip = { pcm, sr, duration: n / sr };
+  ttsCache.set(ck, clip);
+  return clip;
+}
 $("aiVoice").onclick = () => aiJob(async signal => {
+  const MAXSPEED = 1.12;
+  const items = project.scenes.map((s, i) => ({ s, i, text: (s.narration || s.caption || "").trim() })).filter(x => x.text);
+  if (!items.length) throw new Error("Tidak ada teks narasi.");
+  const clips = new Map();
+  for (const [n, it] of items.entries()) {
+    aiStatus(`Generate narasi ${n + 1}/${items.length} — kuota API berlaku (hasil di-cache, aman diulang)`);
+    clips.set(it.i, await ttsClip(it.text, signal));
+  }
+  const fitLen = it => Math.ceil((clips.get(it.i).duration + .3) * 10) / 10;
+  const overs = items.filter(it => clips.get(it.i).duration / MAXSPEED > it.s.duration + .05);
+  if (overs.length) {
+    const extra = overs.reduce((a, it) => a + fitLen(it) - it.s.duration, 0);
+    if (total() + extra <= Config.MAX_DURATION &&
+        await askConfirm(`Narasi di scene ${overs.map(o => o.i + 1).join(", ")} lebih panjang daripada durasi scene-nya, sehingga suara akan terpotong.\n\nPerpanjang durasi scene otomatis agar narasi terdengar utuh?`, "Perpanjang durasi", "Biarkan terpotong")) {
+      for (const it of overs) it.s.duration = fitLen(it);
+      changed();
+    }
+  }
   const rate = 24000, ctx = new OfflineAudioContext(1, Math.ceil(Math.max(1, total()) * rate), rate);
-  let offset = 0, used = 0;
-  for (const [i, s] of project.scenes.entries()) {
-    const text = (s.narration || s.caption || "").trim();
-    if (text) {
-      aiStatus(`Generate narasi ${i + 1}/${project.scenes.length} — kuota API berlaku`);
-      const parts = await gemini($("ttsModel").value.trim(), {
-        contents: [{ parts: [{ text: "Bacakan secara natural: " + text }] }],
-        generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: $("ttsVoice").value } } } }
-      }, signal);
-      const audio = parts.find(p => p.inlineData)?.inlineData;
-      if (!audio || (!audio.mimeType?.includes("pcm") && !audio.mimeType?.includes("L16"))) throw new Error("Format audio TTS tidak didukung: " + audio?.mimeType);
-      const bytes = Uint8Array.from(atob(audio.data), c => c.charCodeAt(0)), view = new DataView(bytes.buffer);
-      const sr = Number(audio.mimeType.match(/rate=(\d+)/)?.[1] || 24000);
-      const buf = ctx.createBuffer(1, Math.floor(bytes.length / 2), sr), a = buf.getChannelData(0);
-      for (let k = 0; k < a.length; k++) a[k] = view.getInt16(k * 2, true) / 32768;
-      const src = ctx.createBufferSource(); src.buffer = buf; src.playbackRate.value = Math.max(1, buf.duration / s.duration);
-      src.connect(ctx.destination); src.start(offset); used++;
+  let offset = 0;
+  const trimmed = [];
+  project.scenes.forEach((s, i) => {
+    const c = clips.get(i);
+    if (c) {
+      const buf = ctx.createBuffer(1, c.pcm.length, c.sr);
+      buf.copyToChannel(c.pcm, 0);
+      const src = ctx.createBufferSource(), g = ctx.createGain();
+      src.buffer = buf;
+      src.playbackRate.value = Math.min(MAXSPEED, Math.max(1, buf.duration / s.duration));
+      src.connect(g); g.connect(ctx.destination);
+      src.start(offset);
+      if (buf.duration / src.playbackRate.value > s.duration) {
+        const end = offset + s.duration;
+        g.gain.setValueAtTime(1, Math.max(offset, end - .15));
+        g.gain.linearRampToValueAtTime(0, end);
+        src.stop(end);
+        trimmed.push(i + 1);
+      }
     }
     offset += s.duration;
-  }
-  if (!used) throw new Error("Tidak ada teks narasi.");
-  voiceBuffer = await ctx.startRendering(); await applyMix();
+  });
+  voiceBuffer = await ctx.startRendering();
+  await applyMix();
+  if (trimmed.length) aiStatus(`Audio mix siap. Narasi dipotong di scene ${trimmed.join(", ")} — perpanjang durasi atau persingkat narasi.`);
 });
 $("aiMusic").onclick = () => $("musicFile").click();
 $("musicFile").onchange = async e => {
@@ -1345,8 +1618,101 @@ document.addEventListener("keydown", ev => {
 });
 
 
+/* ---- Bantuan ramah pemula ---- */
+const HINTS = {
+  motion: { zoom: "Kamera perlahan mendekat. Cocok untuk membuka adegan.", out: "Kamera perlahan menjauh. Cocok untuk penutup.", left: "Gambar bergeser pelan ke kiri.", right: "Gambar bergeser pelan ke kanan.", float: "Gambar bergoyang halus naik-turun.", static: "Gambar diam, tanpa gerakan." },
+  effect: { none: "Tanpa tambahan efek.", particles: "Titik cahaya kecil melayang. Kesan hangat atau mewah.", sweep: "Kilau cahaya melintas. Cocok untuk produk.", mist: "Kabut tipis di bagian bawah gambar.", vignette: "Pinggir layar digelapkan agar mata fokus ke tengah." },
+  transition: { fade: "Layar memudar halus antar scene.", cut: "Pindah langsung ke scene berikutnya." },
+  fit: { cover: "Gambar memenuhi seluruh layar. Bagian tepi yang tidak muat akan terpotong.", contain: "Seluruh gambar terlihat. Bisa muncul bar gelap di sisi." },
+  captionStyle: { subtitle: "Teks kecil di bagian bawah, seperti subtitle film.", headline: "Teks besar di tengah atau atas. Cocok untuk judul.", none: "Teks tidak ditampilkan di video." }
+};
+for (const id of Object.keys(HINTS)) {
+  const el = $(id), p = document.createElement("p");
+  p.className = "tiny hint";
+  el.insertAdjacentElement("afterend", p);
+  const upd = () => { p.textContent = HINTS[id][el.value] || ""; };
+  el.addEventListener("change", upd);
+  el._hint = upd; upd();
+}
+const _renderUI = renderUI;
+renderUI = function () { _renderUI(); for (const id of Object.keys(HINTS)) $(id)._hint(); };
+Object.entries({
+  aiGenerate: "Meminta Gemini menyusun rencana scene dari ide Anda. Butuh API key.",
+  aiVoice: "Membuat suara narasi dari kolom Narasi tiap scene. Butuh API key.",
+  aiMix: "Menggabungkan suara narasi dan musik menjadi satu audio.",
+  aiMusic: "Pilih file musik latar dari perangkat Anda.",
+  aiCancel: "Hentikan proses AI yang sedang berjalan.",
+  directorPrompt: "Salin teks perintah untuk ditempel ke Gemini atau ChatGPT, lalu Import hasil JSON-nya.",
+  addScene: "Tambah scene kosong setelah scene yang dipilih."
+}).forEach(([id, t]) => { if ($(id)) $(id).title = t; });
+
+const QS_KEY = "sge_hide_quickstart";
+const qsHidden = () => { try { return localStorage.getItem(QS_KEY) === "1"; } catch { return false; } };
+const qs = $("quickstart");
+if (!qsHidden()) qs.classList.remove("hide");
+$("qsClose").onclick = () => qs.classList.add("hide");
+$("qsNever").onclick = () => { try { localStorage.setItem(QS_KEY, "1"); } catch {} qs.classList.add("hide"); toast('Panduan disembunyikan. Buka lagi lewat tombol "Langkah cepat" di bawah.'); };
+$("showQuick").onclick = () => { try { localStorage.removeItem(QS_KEY); } catch {} qs.classList.remove("hide"); qs.scrollIntoView({ behavior: "smooth", block: "start" }); };
+$("qsAddImages").onclick = () => $("imageInput").click();
+
+/* Seret & lepas gambar */
+let dragDepth = 0;
+const hasFiles = e => [...(e.dataTransfer?.types || [])].includes("Files");
+document.addEventListener("dragenter", e => { if (hasFiles(e) && !busy) { dragDepth++; document.body.classList.add("dragging"); } });
+document.addEventListener("dragleave", e => { if (hasFiles(e)) { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) document.body.classList.remove("dragging"); } });
+document.addEventListener("dragover", e => { if (hasFiles(e)) e.preventDefault(); });
+document.addEventListener("drop", e => {
+  if (!hasFiles(e)) return;
+  e.preventDefault(); dragDepth = 0; document.body.classList.remove("dragging");
+  if (busy) return;
+  const imgs = [...e.dataTransfer.files].filter(f => f.type.startsWith("image/"));
+  if (!imgs.length) { toast("Hanya file gambar yang bisa diseret ke sini."); return; }
+  const dt = new DataTransfer(); imgs.forEach(f => dt.items.add(f));
+  $("imageInput").files = dt.files;
+  $("imageInput").dispatchEvent(new Event("change"));
+});
+
+/* Spasi = putar/jeda */
+document.addEventListener("keydown", e => {
+  if (e.key !== " " || e.repeat) return;
+  const t = e.target;
+  if (t.closest?.("input,textarea,select,button,a,dialog,[contenteditable]")) return;
+  if (document.querySelector(".modal:not(.hide)")) return;
+  e.preventDefault(); play();
+});
+
+/* Focus management untuk modal: fokus masuk, Tab terkunci, fokus kembali saat ditutup */
+(() => {
+  const modals = ["helpModal", "queueModal", "renderModal"].map($);
+  let opener = null;
+  const focusables = m => [...m.querySelectorAll("button,a[href],input,select,textarea")].filter(e => !e.disabled && e.offsetParent !== null);
+  modals.forEach(m => m.tabIndex = -1);
+  const obs = new MutationObserver(recs => {
+    for (const r of recs) {
+      const m = r.target, open = !m.classList.contains("hide");
+      if (open === !!m._open) continue;
+      m._open = open;
+      if (open) { opener = document.activeElement; setTimeout(() => (focusables(m)[0] || m).focus(), 0); }
+      else opener?.focus?.();
+    }
+  });
+  modals.forEach(m => obs.observe(m, { attributes: true, attributeFilter: ["class"] }));
+  document.addEventListener("keydown", ev => {
+    if (ev.key !== "Tab") return;
+    const m = modals.find(x => !x.classList.contains("hide"));
+    if (!m) return;
+    const f = focusables(m);
+    if (!f.length) { ev.preventDefault(); return; }
+    const first = f[0], last = f[f.length - 1];
+    if (!m.contains(document.activeElement)) { ev.preventDefault(); first.focus(); }
+    else if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+    else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+  });
+})();
+
 (async () => {
   project = await restore() || preset("story");
+  if (project.scenes.some(sc => sc.image || sc.video)) qs.classList.add("hide");
   selected = 0; current = .8;
   setAudio(); renderUI(); await refreshImages(); saveLocal();
 })();
