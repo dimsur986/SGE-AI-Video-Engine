@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; worker-src blob:; connect-src data: blob: https://generativelanguage.googleapis.com https://www.googleapis.com http://localhost:* http://127.0.0.1:* https://localhost:* https://127.0.0.1:*; object-src 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101112"><meta name="description" content="Studio produksi dan render video lokal untuk cerita dan iklan.">
 <title>SGE AI Studio 5.0</title>
 <style>
@@ -444,7 +445,7 @@ const MediaCache = {
   releaseVideos(mediaMap) {
     for (const [k, v] of mediaMap.entries()) {
       if (k.endsWith(":video")) {
-        try { v.pause(); v.removeAttribute("src"); v.load(); } catch {}
+        try { v.pause(); v.removeAttribute("src"); v.load(); } catch (_e) { console.warn(_e); }
       }
     }
   }
@@ -644,7 +645,7 @@ const ImageProviders=(()=>{
   }
   function localUrl(raw) {
     let u;try{u=new URL(raw);}catch{throw new Error("Alamat API lokal tidak valid.");}
-    if(!["http:","https:"].includes(u.protocol)||!["localhost","127.0.0.1","[::1]"].includes(u.hostname)||u.username||u.password||u.pathname!=="/"||u.search||u.hash)throw new Error("Gunakan alamat loopback lokal, mis. http://127.0.0.1:7860 (tanpa path).");
+    if(!["http:","https:"].includes(u.protocol)||!["localhost","127.0.0.1"].includes(u.hostname)||u.username||u.password||u.pathname!=="/"||u.search||u.hash)throw new Error("Gunakan alamat loopback lokal, mis. http://127.0.0.1:7860 (tanpa path).");
     return u.origin+"/sdapi/v1/txt2img";
   }
   function localBody(prompt,ratio,options={}) {
@@ -887,7 +888,7 @@ const MediaStore = {
       try {
         const b = await this.tx("media", "readonly", st => st.get(key));
         if (b) { this.blobs.set(key, b); return true; }
-      } catch {}
+      } catch (_e) { console.warn(_e); }
       return false;
     };
     for (const sc of p.scenes) {
@@ -1514,7 +1515,7 @@ const Ticker = {
     this.cb = cb;
     const ms = Math.max(8, Math.floor(1000 / Math.max(1, fps) / 2));
     const useFallback = () => {
-      if (this.worker) { try { this.worker.terminate(); } catch {} this.worker = null; }
+      if (this.worker) { try { this.worker.terminate(); } catch (_e) { console.warn(_e); } this.worker = null; }
       if (this.cb && !this.fallback) this.fallback = setInterval(() => this.cb && this.cb(performance.now()), ms);
     };
     try {
@@ -1527,7 +1528,7 @@ const Ticker = {
   },
   stop() {
     this.cb = null;
-    if (this.worker) { try { this.worker.postMessage(0); this.worker.terminate(); } catch {} this.worker = null; }
+    if (this.worker) { try { this.worker.postMessage(0); this.worker.terminate(); } catch (_e) { console.warn(_e); } this.worker = null; }
     if (this.url) { URL.revokeObjectURL(this.url); this.url = ""; }
     clearInterval(this.fallback); this.fallback = 0;
   }
@@ -1674,10 +1675,10 @@ const VideoRecorder = {
       MediaCache.releaseVideos(mediaMap);
       hooks.setAbort(null);
       if (audioHandle) {
-        try { audioHandle.source.stop(); } catch {}
+        try { audioHandle.source.stop(); } catch (_e) { console.warn(_e); }
         await audioHandle.ac.close().catch(() => {});
       }
-      if (rec && rec.state !== "inactive") { try { rec.stop(); } catch {} }
+      if (rec && rec.state !== "inactive") { try { rec.stop(); } catch (_e) { console.warn(_e); } }
       stream.getTracks().forEach(t => t.stop());
       offscreen.width = 1;
       offscreen.height = 1;
@@ -1722,7 +1723,7 @@ const FrameRenderEngine=(()=>{
     let videoEncoder=null,audioEncoder=null,map=null,off=null,encoderError=null,opusHead=null,bytes=0;
     const video=[],audio=[];
     const check=()=>{if(hooks.isCancelled())throw new Error("Rendering dibatalkan.");if(encoderError)throw encoderError;};
-    const close=()=>{for(const enc of [videoEncoder,audioEncoder])if(enc&&enc.state!=="closed")try{enc.close();}catch{}};
+    const close=()=>{for(const enc of [videoEncoder,audioEncoder])if(enc&&enc.state!=="closed")try{enc.close();}catch (_e) { console.warn(_e); }};
     hooks.setAbort(close);
     const receive=(target,chunk,meta)=>{
       if(encoderError)return;
@@ -2273,7 +2274,7 @@ const Library5=(()=>{
       const temp=!!memory||[...MediaStore.keysOf(p)].some(k=>MediaStore.volatile.has(k));
       if(p===project)$('saved').toggleAttribute('data-fail',temp);
       if(p===project)$('saved').textContent=temp?'Sementara · cadangkan':'Tersimpan lokal';
-      MediaStore.gc().catch(()=>{});
+      MediaStore.gc().catch(console.warn);
     });
     chain=job.catch(e=>{$('saved').setAttribute('data-fail','');$('saved').textContent='Gagal simpan';toast(e.message+' Cadangkan JSON.')});
     return job;
@@ -2317,9 +2318,18 @@ const Library5=(()=>{
       if(await MediaStore.hydrate(p))throw Error('Ada media yang hilang di '+p.title);
       projects.push(await MediaStore.exportProject(p));
     }
-    const blob=new Blob([JSON.stringify({schema:'SGE5.library',projects})],{type:'application/json'});
-    if(blob.size>250*1024*1024)throw Error('Pustaka melebihi 250 MB. Cadangkan proyek satu per satu.');
-    downloadBlob(blob,'SGE5-Pustaka.json');
+    const LIMIT=250*1024*1024,parts=[[]];let size=100;
+    for(const p of projects){
+      const json=JSON.stringify(p),n=new Blob([json]).size+1;
+      if(n+100>LIMIT)throw Error('Proyek "'+p.title+'" sendiri melebihi 250 MB. Kurangi medianya.');
+      if(size+n>LIMIT){parts.push([]);size=100}
+      parts.at(-1).push(json);size+=n;
+    }
+    for(const [i,rows] of parts.entries()){
+      downloadBlob(new Blob(['{"schema":"SGE5.library","projects":[',rows.join(','),']}'],{type:'application/json'}),parts.length>1?`SGE5-Pustaka-${i+1}-dari-${parts.length}.json`:'SGE5-Pustaka.json');
+      if(i<parts.length-1)await new Promise(r=>setTimeout(r,800));
+    }
+    if(parts.length>1)toast('Cadangan dibagi '+parts.length+' file. Pastikan semuanya terunduh.');
   }
   async function read(file){
     if(file.size>250*1024*1024)throw Error('Batas impor JSON 250 MB.');
@@ -2335,9 +2345,9 @@ const Library5=(()=>{
     for(const {project:p} of rows.slice(1)){await MediaStore.internalize(p);await write(p,false);}
     await open(first.project);return true;
   }
-  return {save,get,all,initial,open,remove,backup,read};
+  return {save,write,get,all,initial,open,remove,backup,read};
 })();
-function saveLocal(){return Library5.save().catch(()=>{});}
+function saveLocal(){return Library5.save().catch(console.warn);}
 window.addEventListener('pagehide',()=>{clearTimeout(saveTimer);saveLocal()});
 
 async function refreshImages() {
@@ -2415,7 +2425,7 @@ function setAudio() {
 function pauseAllPreviewVideos() {
   for (const [k, v] of previewImages.entries()) {
     if (k.endsWith(":video") && !v.paused) {
-      try { v.pause(); } catch {}
+      try { v.pause(); } catch (_e) { console.warn(_e); }
     }
   }
 }
@@ -2429,15 +2439,15 @@ function syncPreviewVideos(t, shouldPlay = false) {
     if (k === activeKey) {
       const target = Math.min(info.local, Math.max(0, (v.duration || 0) - 0.05));
       if (Number.isFinite(target) && Math.abs(v.currentTime - target) > (shouldPlay ? 0.35 : 0.04)) {
-        try { v.currentTime = target; } catch {}
+        try { v.currentTime = target; } catch (_e) { console.warn(_e); }
       }
       if (shouldPlay && v.paused && v.currentTime < (v.duration || 0) - 0.1) {
         v.play().catch(() => {});
       } else if (!shouldPlay && !v.paused) {
-        try { v.pause(); } catch {}
+        try { v.pause(); } catch (_e) { console.warn(_e); }
       }
     } else if (!v.paused) {
-      try { v.pause(); } catch {}
+      try { v.pause(); } catch (_e) { console.warn(_e); }
     }
   }
 }
@@ -2458,7 +2468,7 @@ function play() {
   playing = true; startAt = performance.now(); seekAt = current;
   const a = $("previewAudio");
   if (project.audio && (!project.audio.duration || current < project.audio.duration)) {
-    try { a.currentTime = current; a.muted = audioMuted; a.play().catch(() => {}); } catch {}
+    try { a.currentTime = current; a.muted = audioMuted; a.play().catch(() => {}); } catch (_e) { console.warn(_e); }
   }
   setIcon($("play"), "pause");
   $("play").setAttribute("aria-label", "Jeda");
@@ -2792,8 +2802,8 @@ $("apiTest").onclick = () => { if (!$("aiKey").value.trim()) proc("err", "API be
 $("procClose").onclick = () => $("proc").classList.add("hide");
 $("aiKey").addEventListener("input", () => { apiSeq++; $("proc").classList.add("hide"); $("aiKey").value.trim() ? apiState("api-off", "belum dicek", "API key belum dicek.") : apiState("api-off", "belum diisi", "API key belum diisi."); });
 
-async function holdAwake() { try { wakeLock = await navigator.wakeLock?.request("screen"); } catch {} }
-function releaseAwake() { try { wakeLock?.release(); } catch {} wakeLock = null; }
+async function holdAwake() { try { wakeLock = await navigator.wakeLock?.request("screen"); } catch (_e) { console.warn(_e); } }
+function releaseAwake() { try { wakeLock?.release(); } catch (_e) { console.warn(_e); } wakeLock = null; }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && busy && !wakeLock) holdAwake(); });
 async function withWork(label,fn) {
   if(!project||workLock||busy) {toast("Selesaikan proses aktif terlebih dahulu.");return;}
@@ -2803,7 +2813,7 @@ async function withWork(label,fn) {
   catch(e){toast(e.message||String(e));throw e;}
   finally {workLock="";document.body.removeAttribute("aria-busy");}
 }
-function guardWork(fn) {return (...args)=>fn(...args).catch(()=>{});}
+function guardWork(fn) {return (...args)=>fn(...args).catch(console.warn);}
 async function activateProject(p) {
   stopPlayback(); clearTimeout(saveTimer); StudioData.sync(p);project=p; ProjectAudio.get(project); audioMuted=false;
   selected=0; current=Math.min(.8,p.scenes[0].duration*.25);
@@ -2906,7 +2916,7 @@ const ProductionUI=(()=>{
     document.body.classList.toggle("simple-mode",mode==="simple");
     $("simpleMode").classList.toggle("active",mode==="simple");$("studioMode").classList.toggle("active",mode==="studio");
     $("simpleMode").setAttribute("aria-pressed",String(mode==="simple"));$("studioMode").setAttribute("aria-pressed",String(mode==="studio"));
-    if(save)try{localStorage.setItem(key,mode);}catch{}
+    if(save)try{localStorage.setItem(key,mode);}catch (_e) { console.warn(_e); }
   }
   function init(){try{show(localStorage.getItem(key)||"studio",false);}catch{show("simple",false);}}
   return {show,init};
@@ -3186,6 +3196,7 @@ $("closeHelp").onclick = () => $("helpModal").classList.add("hide");
 function preflight(p) {
   const w = [], t = total(p);
   const a=ProjectAudio.reconcile(p);
+  if(t>300&&p.format!=="mp4"&&p.renderEngine!=="realtime")w.push("• Durasi di atas 5 menit: render berjalan real-time. Biarkan tab tetap terbuka dan terlihat.");
   if(ProjectAudio.staleVoice(p)&&!ProfessionalAudio.get(p).voiceMute)w.push("• Narasi AI tidak sinkron dengan timeline. Generate ulang sebelum render.");
   else if(a.mixDirty)w.push("• Sumber audio/pengaturan berubah. Audio final belum diperbarui; klik Campur narasi + musik.");
   if(p.scenes.some(sc=>!sc.image&&!sc.video)&&p.scenes.some(sc=>sc.image||sc.video))w.push("• "+p.scenes.filter(sc=>!sc.image&&!sc.video).length+" scene belum memiliki aset visual.");
@@ -3230,11 +3241,18 @@ $("clearQueue").onclick = () => { queue = []; renderQueue(); updateMeta(); };
 $("startQueue").onclick = () => runRender([...queue], true);
 
 $("aiCancel").onclick = () => aiAbort?.abort();
+async function keepCopy() {
+  await Library5.save();
+  const c = clone(project);
+  c.title = (c.title + " (sebelum AI)").slice(0, 120); c.revision = 0;
+  c.studio = { ...c.studio, id: MathUtils.uid() };
+  await Library5.write(c, false);
+}
 async function generatePlan(signal,opts={}) {
   const prompt = String(opts.prompt??$("aiPrompt").value).trim(); if (!prompt) throw new Error("Masukkan prompt.");
   const mode=opts.mode??project.mode,ratio=opts.ratio??project.ratio,style=String(opts.style??"").trim();
   const dur = Math.round(MathUtils.clamp(opts.duration??$("aiDuration").value, 5, 600, 60)), clip = Math.round(MathUtils.clamp(opts.clip??$("aiClip").value, 2, 60, 10)), count = Math.ceil(dur / clip);
-  if (!await askConfirm("Ganti proyek aktif dengan production plan baru?", "Ganti")) return;
+  if (!await askConfirm("Ganti proyek aktif dengan production plan baru? Versi lama disimpan sebagai salinan.", "Ganti")) return;
   aiStatus("Menyusun production plan...");
   const parts = await gemini($("aiModel").value.trim(), {
     contents: [{ parts: [{ text: `Buat JSON production plan dari ide berikut: ${prompt}. Mode ${mode}, rasio ${ratio}. ${style?"Gaya visual: "+style+".":""} Tepat ${count} scene. Setiap scene memiliki title, duration, narration, visualPrompt, caption, motion (zoom,out,left,right,float,static), effect (none,particles,sweep,mist,vignette), transition (fade,cut). Narasi bahasa sesuai prompt, sekitar 2 kata per detik. Visual prompt ulangi ciri karakter, pakaian, lokasi dan pencahayaan untuk kontinuitas. Root title, scenes; WAJIB sertakan visualBible dengan style, location, lighting, palette, negative dan characters (name, appearance, wardrobe, notes). Kondisi akhir tiap scene menjadi awal scene berikutnya; narasi antar scene menyambung. Setiap scene sebut nama karakter yang tampil. Jangan mengarang klaim produk.` }] }],
@@ -3249,7 +3267,7 @@ async function generatePlan(signal,opts={}) {
   if (raw.scenes.at(-1).duration < 1) throw new Error("Durasi akhir kurang dari 1 detik");
   const next = cleanProject({ ...raw, mode, ratio, quality: project.quality, fps: project.fps });
   if(style)next.visualBible.style=style;next.metadata={...next.metadata,masterPrompt:prompt};
-  signal.throwIfAborted(); next.studio={...project.studio,brief:prompt,clipLimit:clip,example:false};next.revision=project.revision; await activateProject(next);
+  signal.throwIfAborted(); next.studio={...project.studio,brief:prompt,clipLimit:clip,example:false};await keepCopy(); next.revision=project.revision; await activateProject(next);
   aiStatus("Production plan siap. Generate gambar atau unggah aset, lalu buat narasi.");
   const showWhenIdle = () => workLock ? setTimeout(showWhenIdle, 300) : openMaster(); showWhenIdle();
 }
@@ -3503,8 +3521,8 @@ const qsHidden = () => { try { return localStorage.getItem(QS_KEY) === "1"; } ca
 const qs = $("quickstart");
 
 $("qsClose").onclick = () => qs.classList.add("hide");
-$("qsNever").onclick = () => { try { localStorage.setItem(QS_KEY, "1"); } catch {} qs.classList.add("hide"); toast('Panduan disembunyikan. Buka lagi lewat tombol "Langkah cepat" di bawah.'); };
-$("showQuick").onclick = () => { try { localStorage.removeItem(QS_KEY); } catch {} qs.classList.remove("hide"); qs.scrollIntoView({ behavior: "smooth", block: "start" }); };
+$("qsNever").onclick = () => { try { localStorage.setItem(QS_KEY, "1"); } catch (_e) { console.warn(_e); } qs.classList.add("hide"); toast('Panduan disembunyikan. Buka lagi lewat tombol "Langkah cepat" di bawah.'); };
+$("showQuick").onclick = () => { try { localStorage.removeItem(QS_KEY); } catch (_e) { console.warn(_e); } qs.classList.remove("hide"); qs.scrollIntoView({ behavior: "smooth", block: "start" }); };
 $("qsAddImages").onclick = () => $("assignInput").click();
 
 /* Seret & lepas gambar */
@@ -3520,7 +3538,7 @@ document.addEventListener("drop",e=>{
   const files=[...e.dataTransfer.files];
   const target=e.target.closest?.("button.scene");
   const index=target&&files.length===1?Number(target.dataset.sceneIndex):null;
-  autoAssign(files,index).catch(()=>{});
+  autoAssign(files,index).catch(console.warn);
 });
 
 /* Spasi = putar/jeda */
@@ -3584,7 +3602,7 @@ document.addEventListener("keydown", e => {
     const data = JSON.parse(localStorage.getItem(STORE)) || {};
     for (const id of IDS) if (data[id]) $(id).value = data[id];
     if (data.key) { $("aiKey").value = data.key; $("setRemember").checked = true; apiState("api-off", "belum dicek", "API key tersimpan, belum dicek."); }
-  } catch {}
+  } catch (_e) { console.warn(_e); }
   for (const id of [...IDS, "aiKey", "setRemember"]) $(id).addEventListener("change", save);
   $("setForget").onclick = () => { $("aiKey").value = ""; $("setRemember").checked = false; $("aiKey").dispatchEvent(new Event("input")); save(); toast("API key dihapus."); };
 })();
@@ -4052,6 +4070,7 @@ const Studio=(()=>{
    const wait=textNode('div','','wait5');wait.append(textNode('b','Memproses permintaan…'));const cancel=textNode('button','Batalkan');cancel.onclick=()=>ctl.abort();wait.append(cancel);document.body.append(wait);
    const timer=setTimeout(()=>ctl.abort(),120000);
    try{
+     if(act==='generate')await keepCopy();
      const msg=await (['generate','regen'].includes(act)?Creative.storyboard(project,ctl.signal,act==='regen'):Creative[act](project,ctl.signal));
      dirty();if(act==='generate')selected=0;
      if(act==='generate'||act==='regen')await show('board');else paint();toast(msg);
